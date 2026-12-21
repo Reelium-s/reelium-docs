@@ -1,5 +1,7 @@
 # 라이선스와 고지
 
+프로그램에 적용되는 고지입니다. 웹사이트·문서·로고의 이용 조건은 이와 별개입니다([이용 안내](terms.md)).
+
 Reelium은 오픈 소스 [javinizer-go](https://github.com/javinizer/javinizer-go)를 바탕으로 만들었습니다. 저작권 고지와 라이선스는 프로그램 ZIP의 `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`와 같습니다.
 
 - <a href="../license.txt" target="_blank">라이선스 전문</a>

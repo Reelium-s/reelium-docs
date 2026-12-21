@@ -1,5 +1,5 @@
-# Publishes the site to GitHub Pages. It runs only when a person starts it (Actions > Run workflow):
-# publishing the site needs its own approval. There is deliberately no push trigger.
+# Publishes the site to GitHub Pages. It runs only when a person starts it (Actions > Run workflow),
+# and publishing needs its own approval. There is deliberately no push trigger.
 name: Deploy to GitHub Pages
 
 on:
@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -16,14 +14,17 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the safety check reads the whole history
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
-      - uses: actions/configure-pages@v4
       - run: npm ci
       - run: npm run docs:build
       - run: npm run check
@@ -33,6 +34,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

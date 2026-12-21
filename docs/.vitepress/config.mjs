@@ -8,7 +8,8 @@ const sidebar = [
     { text: '빠른 시작', link: '/start/' },
     { text: '다운로드와 설치', link: '/start/install' },
     { text: '첫 실행과 초기 설정', link: '/start/setup' },
-    { text: '첫 영상 재생', link: '/start/first-play' }
+    { text: '첫 영상 재생', link: '/start/first-play' },
+    { text: '나중에 설정 바꾸기', link: '/start/later' }
   ] },
   { text: '사용자 가이드', items: [
     { text: '라이브러리와 스캔', link: '/guide/library' },
@@ -30,6 +31,7 @@ const sidebar = [
     { text: '지원 환경과 알려진 제한', link: '/support/limits' },
     { text: '피드백 보내기', link: '/support/feedback' },
     { text: '변경 이력', link: '/support/changelog' },
+    { text: '이용 안내', link: '/support/terms' },
     { text: '라이선스와 고지', link: '/support/license' },
     { text: '다운로드 안내', link: '/download' }
   ] }
@@ -68,6 +70,6 @@ export default defineConfig({
       modal: { displayDetails: '자세히 보기', resetButtonTitle: '지우기', backButtonTitle: '닫기', noResultsText: '검색 결과가 없습니다',
         footer: { selectText: '열기', navigateText: '이동', closeText: '닫기' } }
     } } },
-    footer: { message: 'Reelium은 오픈 소스 javinizer-go를 바탕으로 만들었습니다.', copyright: '적용 버전 0.30.1-rc.2 · 정식 공개 전 검토용 문서' }
+    footer: { message: 'Reelium은 오픈 소스 javinizer-go를 바탕으로 만들었습니다.', copyright: '적용 버전 0.30.1-rc.2 · 정식 공개 전 문서' }
   }
 });

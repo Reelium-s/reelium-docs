@@ -1,50 +1,89 @@
-// Stops when something that must never be public is in the files to commit or in the built site.
-// usage: npm run check   (after npm run docs:build)
+// Stops when something that must never be public is in the files to commit, in the built site
+// or anywhere in the Git history.   usage: npm run check   (after npm run docs:build)
+// It reads text, file names and PNG chunks. It cannot read what a picture shows: look at those.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8' }).split('\0').filter((f) => f && fs.existsSync(f));
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
 const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : []);
-const built = walk('docs/.vitepress/dist');
-const problems = [];
+const problems = new Set();
 
-const FORBIDDEN_FILE = /\.(exe|dll|msi|zip|7z|db|sqlite|pem|key|mp4|mkv|avi|srt|nfo)$|(^|\/)(\.env[^/]*|credentials[^/]*|config\.yaml|reelium\.json)$/i;
+const FORBIDDEN_FILE = /\.(exe|dll|msi|zip|7z|db|sqlite|pem|key|mp4|mkv|avi|srt|nfo|map)$|(^|\/)(\.env[^/]*|credentials[^/]*|config\.yaml|reelium\.json)$/i;
 const PATTERNS = {
   'secret-shaped value': /gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9_-]{24,}/,
   'user profile path': /[\\/](Users|home)[\\/]+[A-Za-z0-9._-]+/,
   'development path': /D:[\\/]+workspace|[\\/]devenv[\\/]/i,
   'e-mail address': /[A-Za-z0-9._+-]+@[A-Za-z0-9-]+\.(com|net|org|kr|io|me)\b/,
   'IPv4 address': /\b(?!127\.0\.0\.1\b|0\.0\.0\.0\b)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/,
-  'private repository address': /Reelium-s\/(reelium-cli|reelium(?![-\w]))/i,
+  'private repository address': /github\.com[/:]Reelium-s\/(reelium-cli|reelium(?![-\w]))/i,
   'work code other than the examples': /(?<![A-Za-z0-9])(?!DEMO-|SHA-|UTF-|GHSA-|MIT-|RFC-|ISO-|CP-)[A-Z]{3,6}-\d{3,5}(?![A-Za-z0-9])/
 };
-// notices of other people's software must be published as written, with their authors' addresses
+// notices of other people's software are published as written, with their authors' addresses
 const NOTICE = /(third-party-notices\.txt|Manrope-OFL\.txt)$/;
+// addresses that are public by design
+const PUBLIC_ADDRESS = /[\w.+-]*@users\.noreply\.github\.com|noreply@(anthropic|github)\.com/g;
 
-for (const file of [...tracked, ...built]) {
-  const name = file.replaceAll('\\', '/');
-  if (FORBIDDEN_FILE.test(name)) problems.push(`${name}: a file that is never published`);
-  const data = fs.readFileSync(file);
-  if (name.endsWith('.png')) {
-    // only pixel data and colour chunks: no text or EXIF chunk that could carry a path or a name
-    for (let at = 8; at + 8 <= data.length; at += 12 + data.readUInt32BE(at)) {
-      const type = data.toString('latin1', at + 4, at + 8);
-      if (['tEXt', 'zTXt', 'iTXt', 'eXIf'].includes(type)) problems.push(`${name}: PNG ${type} chunk`);
-    }
-    continue;
-  }
-  // bundles of the site generator are third-party code; the pages built from our text are the .html files and *.md.*.js
-  if (/dist\/.*\.(woff2?|js|css)$/.test(name) && !/\.md\.[\w-]+(\.lean)?\.js$|@localSearchIndex/.test(name)) continue;
-  if (name === 'package-lock.json' || name === 'scripts/check.mjs') continue;
-  data.toString('utf8').split('\n').forEach((line, n) => {
+function scanText(text, name, where) {
+  text.split('\n').forEach((line, n) => {
+    const read = line.replace(PUBLIC_ADDRESS, '');
     for (const [kind, rx] of Object.entries(PATTERNS)) {
-      if (kind === 'e-mail address' && NOTICE.test(name)) continue;
-      if (kind === 'IPv4 address' && NOTICE.test(name)) continue;
-      if (rx.test(line)) problems.push(`${name}:${n + 1}: ${kind}`); // never the value
+      if ((kind === 'e-mail address' || kind === 'IPv4 address') && NOTICE.test(name)) continue;
+      if (rx.test(read)) problems.add(`${where}:${n + 1}: ${kind}`); // never the value
     }
   });
 }
-console.log(`checked ${tracked.length} files to commit and ${built.length} built files`);
-if (problems.length) { console.error([...new Set(problems)].slice(0, 40).join('\n')); process.exit(1); }
+
+function scan(data, name, where) {
+  if (FORBIDDEN_FILE.test(name)) problems.add(`${where}: a file that is never published`);
+  if (name.endsWith('.png')) {
+    for (let at = 8; at + 8 <= data.length; at += 12 + data.readUInt32BE(at)) {
+      const type = data.toString('latin1', at + 4, at + 8);
+      if (['tEXt', 'zTXt', 'iTXt', 'eXIf'].includes(type)) problems.add(`${where}: PNG ${type} chunk`);
+    }
+    return;
+  }
+  // package-lock names public packages only; this file holds the patterns themselves
+  if (name.endsWith('package-lock.json') || name.endsWith('scripts/check.mjs')) return;
+  scanText(data.toString('utf8'), name, where);
+}
+
+// 1. the files to commit
+const tracked = git('ls-files', '-co', '--exclude-standard', '-z').split('\0').filter((f) => f && fs.existsSync(f));
+for (const f of tracked) scan(fs.readFileSync(f), f.replaceAll('\\', '/'), f);
+
+// 2. the built site. Script and style bundles of the generator are third-party code; our text is
+// in the pages, the page chunks and the search index.
+const built = walk('docs/.vitepress/dist');
+for (const f of built) {
+  const name = f.replaceAll('\\', '/');
+  if (/\.(woff2?|js|css)$/.test(name) && !/\.md\.[\w-]+(\.lean)?\.js$|@localSearchIndex/.test(name)) {
+    if (PATTERNS['development path'].test(fs.readFileSync(f, 'utf8'))) problems.add(`${name}: development path`);
+    continue;
+  }
+  scan(fs.readFileSync(f), name, name);
+}
+
+// 3. every commit that would become public: people, messages and every file that ever existed
+const commits = git('rev-list', '--all').split('\n').filter(Boolean);
+for (const c of commits) {
+  const [author, committer, ...message] = git('log', '-1', '--format=%ae%n%ce%n%B', c).split('\n');
+  for (const mail of [author, committer]) if (!mail.endsWith('@users.noreply.github.com') && mail !== 'noreply@github.com') problems.add(`commit ${c.slice(0, 8)}: an author address that is not a noreply address`);
+  scanText(message.join('\n'), '', `commit ${c.slice(0, 8)} message`);
+}
+const blobs = new Map();
+for (const line of git('rev-list', '--objects', '--all').split('\n')) {
+  const [id, ...rest] = line.split(' ');
+  if (rest.length) blobs.set(id, rest.join(' '));
+}
+let history = 0;
+for (const [id, name] of blobs) {
+  if (git('cat-file', '-t', id).trim() !== 'blob') continue;
+  history++;
+  scan(execFileSync('git', ['cat-file', 'blob', id], { maxBuffer: 1 << 28 }), name, `history ${id.slice(0, 8)} ${name}`);
+}
+
+console.log(`checked ${tracked.length} files, ${built.length} built files, ${commits.length} commits with ${history} past file versions`);
+console.log(`refs: ${git('for-each-ref', '--format=%(refname)').split('\n').filter(Boolean).join(' ')}`);
+if (problems.size) { console.error([...problems].slice(0, 40).join('\n')); process.exit(1); }
 console.log('no problem found');

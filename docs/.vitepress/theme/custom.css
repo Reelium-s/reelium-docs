@@ -26,3 +26,16 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .vp-doc table { display: block; }
 }
+.shot a { cursor: zoom-in; }
+.zoom { width: min(1320px, 96vw); max-width: 96vw; max-height: 94vh; padding: 0; border: 0; border-radius: 12px; background: var(--vp-c-bg); color: var(--vp-c-text-1); }
+.zoom[open] { display: flex; flex-direction: column; }
+.zoom::backdrop { background: rgba(5, 8, 16, 0.78); }
+.zoom form { display: flex; justify-content: flex-end; padding: 8px; }
+.zoom button { min-height: 44px; padding: 0 18px; border: 1px solid var(--vp-c-divider); border-radius: 8px; font-weight: 600; }
+.zoom-pan { overflow: auto; padding: 0 8px 8px; }
+/* on a small screen the picture stays large and is moved with a finger */
+.zoom-pan img { display: block; width: 100%; min-width: 900px; height: auto; margin: 0 auto; }
+.zoom-pan img.upright { min-width: 0; max-width: 390px; }
+@media (max-width: 640px) {
+  .shot.hasNarrow { max-width: 300px; margin-inline: auto; }
+}
