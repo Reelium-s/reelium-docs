@@ -1,6 +1,6 @@
 # reelium-docs
 
-Reelium의 제품 소개와 사용자 가이드 웹사이트(VitePress)이며 **외부 사용자 문서의 정본**입니다. 지금은 Private이고 GitHub Pages는 켜지 않았습니다. 관리 원칙은 [AGENTS.md](AGENTS.md)를 봅니다.
+Reelium의 제품 소개와 사용자 가이드 웹사이트(VitePress)이며 **외부 사용자 문서의 정본**입니다. 사이트 주소는 <https://reelium-s.github.io/reelium-docs/>이며 배포는 사람이 수동으로 실행합니다. 관리 원칙은 [AGENTS.md](AGENTS.md)를 봅니다.
 
 ## 로컬에서 보기
 

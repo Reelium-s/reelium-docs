@@ -1,5 +1,6 @@
 // Stops when something that must never be public is in the files to commit, in the built site
-// or anywhere in the Git history.   usage: npm run check   (after npm run docs:build)
+// or anywhere in the Git history, and when there is no built site to look at.
+// usage: npm run check   (after npm run docs:build)   or: node scripts/check.mjs <built folder>
 // It reads text, file names and PNG chunks. It cannot read what a picture shows: look at those.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -52,13 +53,25 @@ function scan(data, name, where) {
 const tracked = git('ls-files', '-co', '--exclude-standard', '-z').split('\0').filter((f) => f && fs.existsSync(f));
 for (const f of tracked) scan(fs.readFileSync(f), f.replaceAll('\\', '/'), f);
 
-// 2. the built site. Script and style bundles of the generator are third-party code; our text is
-// in the pages, the page chunks and the search index.
-const built = walk('docs/.vitepress/dist');
+// 2. the built site. An empty or half built folder must not pass.
+const dist = process.argv[2] ?? 'docs/.vitepress/dist';
+const built = walk(dist);
+const names = built.map((f) => path.relative(dist, f).replaceAll('\\', '/'));
+for (const [what, rx] of [['index.html', /^index\.html$/], ['404.html', /^404\.html$/], ['a page script', /^assets\/.+\.js$/], ['a style sheet', /\.css$/], ['the search index', /@localSearchIndex.+\.js$/]]) {
+  if (!names.some((n) => rx.test(n))) problems.add(`built site: ${what} is missing`);
+}
+// Script and style bundles hold the generator's own code. They are read for everything that can
+// only be ours or a mistake; two patterns that minified code matches by accident are left out.
+const OURS = /\.md\.[\w-]+(\.lean)?\.js$|@localSearchIndex/;
 for (const f of built) {
   const name = f.replaceAll('\\', '/');
-  if (/\.(woff2?|js|css)$/.test(name) && !/\.md\.[\w-]+(\.lean)?\.js$|@localSearchIndex/.test(name)) {
-    if (PATTERNS['development path'].test(fs.readFileSync(f, 'utf8'))) problems.add(`${name}: development path`);
+  if (/\.woff2?$/.test(name)) continue;
+  if (/\.(js|css)$/.test(name) && !OURS.test(name)) {
+    const text = fs.readFileSync(f, 'utf8');
+    for (const kind of ['secret-shaped value', 'user profile path', 'development path', 'private repository address', 'e-mail address', 'IPv4 address']) {
+      if (PATTERNS[kind].test(text.replace(PUBLIC_ADDRESS, ''))) problems.add(`${name}: ${kind}`);
+    }
+    if (/sourceMappingURL=/.test(text)) problems.add(`${name}: names a source map`);
     continue;
   }
   scan(fs.readFileSync(f), name, name);
