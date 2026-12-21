@@ -39,3 +39,6 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .shot.hasNarrow { max-width: 300px; margin-inline: auto; }
 }
+
+.vp-doc a.download-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--vp-button-brand-bg); color: var(--vp-button-brand-text); text-decoration: none; }
+.vp-doc a.download-btn:hover { background: var(--vp-button-brand-hover-bg); }

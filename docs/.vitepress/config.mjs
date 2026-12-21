@@ -70,6 +70,6 @@ export default defineConfig({
       modal: { displayDetails: '자세히 보기', resetButtonTitle: '지우기', backButtonTitle: '닫기', noResultsText: '검색 결과가 없습니다',
         footer: { selectText: '열기', navigateText: '이동', closeText: '닫기' } }
     } } },
-    footer: { message: 'Reelium은 오픈 소스 javinizer-go를 바탕으로 만들었습니다.', copyright: '적용 버전 0.30.1-rc.2 · 정식 공개 전 문서' }
+    footer: { message: 'Reelium은 오픈 소스 javinizer-go를 바탕으로 만들었습니다.', copyright: '적용 버전 0.30.1-rc.2 · 공개 프리뷰 문서' }
   }
 });

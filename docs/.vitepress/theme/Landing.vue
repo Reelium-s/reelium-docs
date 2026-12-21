@@ -14,11 +14,11 @@ const features = [
 <template>
   <div class="landing">
     <section class="hero">
-      <p class="status">클로즈드 테스트 준비 중 · Windows 11 x64</p>
+      <p class="status">공개 프리뷰 · 0.30.1-rc.2 · Windows 11 x64</p>
       <h1><span>모으는 건 당신이.</span><span>정리는 Reelium이.</span></h1>
       <p class="lead">품번 기반 자동 정리부터 작품 정보, 배우, 즐겨찾기, 재생까지. 내 PC에 만드는 나만의 영상 라이브러리.</p>
       <p class="actions">
-        <a class="primary" :href="to('/start/')">시작하기</a>
+        <a class="primary" :href="to('/download')">Windows 다운로드</a>
         <a class="secondary" :href="to('/guide/library')">사용자 가이드</a>
       </p>
       <Shot name="works" narrow="m-works" dark alt="Reelium의 작품 목록 화면" caption="실제 화면입니다. 작품과 그림은 설명용으로 만든 예시입니다." />
@@ -60,9 +60,9 @@ const features = [
       <h2 id="now">지금 상태</h2>
       <table class="now">
         <tbody>
-          <tr><th>버전</th><td>0.30.1-rc.2 (정식 공개 전)</td></tr>
+          <tr><th>버전</th><td>0.30.1-rc.2 (공개 프리뷰, 정식 버전 아님)</td></tr>
           <tr><th>지원 환경</th><td>Windows 11 x64, 포터블 ZIP</td></tr>
-          <tr><th>배포</th><td>클로즈드 테스트 준비 중이며 공개 다운로드는 없습니다.</td></tr>
+          <tr><th>배포</th><td>GitHub 릴리스에서 내려받습니다. <a :href="to('/download')">다운로드 안내</a></td></tr>
           <tr><th>코드 서명</th><td>없습니다. Windows가 경고를 낼 수 있습니다.</td></tr>
         </tbody>
       </table>
