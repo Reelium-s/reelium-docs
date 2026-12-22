@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import Landing from './Landing.vue';
 import Shot from './Shot.vue';
+import Downloads from './Downloads.vue';
 import './custom.css';
 
 export default {
@@ -8,5 +9,6 @@ export default {
   enhanceApp({ app }) {
     app.component('Landing', Landing);
     app.component('Shot', Shot);
+    app.component('Downloads', Downloads);
   }
 };

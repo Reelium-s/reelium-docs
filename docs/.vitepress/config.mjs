@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress';
+import { release } from './release.mjs';
 
 // GitHub Pages project site: https://reelium-s.github.io/reelium-docs/
 const base = process.env.DOCS_BASE || '/reelium-docs/';
@@ -9,6 +10,7 @@ const sidebar = [
     { text: '다운로드와 설치', link: '/start/install' },
     { text: '첫 실행과 초기 설정', link: '/start/setup' },
     { text: '첫 영상 재생', link: '/start/first-play' },
+    { text: '서버로 쓰기: 헤드리스와 Docker', link: '/start/docker' },
     { text: '나중에 설정 바꾸기', link: '/start/later' }
   ] },
   { text: '사용자 가이드', items: [
@@ -24,6 +26,7 @@ const sidebar = [
   { text: '시스템과 데이터', items: [
     { text: '데이터 구성과 원본 보호', link: '/data/' },
     { text: '백업과 복원', link: '/data/backup' },
+    { text: '다른 컴퓨터로 옮기기', link: '/data/move' },
     { text: '업데이트와 제거', link: '/data/update' }
   ] },
   { text: '지원과 제품 정보', items: [
@@ -41,7 +44,7 @@ export default defineConfig({
   base,
   lang: 'ko-KR',
   title: 'Reelium',
-  description: '내 PC의 영상을 정리해 두고 찾아서 바로 재생하는 Windows용 개인 영상 라이브러리',
+  description: '내 PC의 영상을 정리해 두고 찾아서 바로 재생하는 개인 영상 라이브러리. Windows, macOS, Linux, Docker',
   head: [
     ['link', { rel: 'icon', href: `${base}brand/reelium-icon.svg`, type: 'image/svg+xml' }],
     // the site is under review: keep it out of search engines until its publication is approved
@@ -70,6 +73,6 @@ export default defineConfig({
       modal: { displayDetails: '자세히 보기', resetButtonTitle: '지우기', backButtonTitle: '닫기', noResultsText: '검색 결과가 없습니다',
         footer: { selectText: '열기', navigateText: '이동', closeText: '닫기' } }
     } } },
-    footer: { message: 'Reelium은 오픈 소스 javinizer-go를 바탕으로 만들었습니다.', copyright: '적용 버전 0.30.1-rc.2 · 공개 프리뷰 문서' }
+    footer: { message: 'Reelium은 오픈 소스 javinizer-go를 바탕으로 만들었습니다.', copyright: `적용 버전 ${release.version} · 공개 프리뷰 문서` }
   }
 });

@@ -1,31 +1,55 @@
 # 다운로드와 설치
 
-Reelium은 설치 프로그램이 없는 포터블 ZIP입니다. 푼 폴더가 프로그램 전체입니다. 관리자 권한과 계정 가입이 필요 없습니다.
+Reelium은 설치 프로그램이 없습니다. 압축을 푼 폴더가 프로그램 전체입니다. 관리자 권한과 계정 가입이 필요 없습니다. 파일은 [다운로드](../download.md)에서 받고, 실행하기 전에 [SHA-256을 확인](../download.md#verify)하세요.
 
-## 1. ZIP 확인
+새 폴더에 풀고, 압축 파일 안에서 바로 실행하지 마세요. 영상이 들어 있는 폴더 안에는 풀지 마세요. 설치 폴더에 영상이나 다른 파일을 넣지 않는 것을 권장합니다.
 
-1. 받은 ZIP이 있는 폴더를 파일 탐색기로 엽니다.
-2. 주소 표시줄에 `powershell`을 입력하고 Enter를 누릅니다.
-3. 아래 명령을 붙여 넣고 실행합니다.
+## Windows {#windows}
 
-```powershell
-Get-FileHash ".\reelium-portable-0.30.1-rc.2.zip" -Algorithm SHA256
-```
-
-파일 이름이나 위치가 다르면 따옴표 안을 고치세요. 공백이 있는 이름도 따옴표 안에 그대로 씁니다. 나온 `Hash` 값이 전달받은 SHA-256과 같아야 합니다(대소문자는 상관없습니다). **다르면 실행하지 마세요.**
-
-## 2. 새 폴더에 풀기
-
-ZIP 전체를 새 폴더에 풉니다(예: `D:\Reelium`). ZIP 안에서 바로 실행하지 마세요. 영상이 들어 있는 폴더나 `Program Files`에는 풀지 마세요. 설치 폴더에는 영상이나 다른 파일을 넣지 않는 것을 권장합니다.
-
-## 3. 실행
-
-`reelium.exe`를 더블클릭합니다.
+1. ZIP 전체를 새 폴더에 풉니다(예: `D:\Reelium`). `Program Files`에는 풀지 마세요.
+2. `reelium.exe`를 더블클릭합니다. 검은 창이 뜨고 브라우저가 열립니다.
 
 ::: warning "Windows의 PC 보호" 창이 나올 수 있습니다
-이 프로그램에는 디지털 서명이 없습니다. 받은 곳을 믿을 수 있고 SHA-256이 같을 때만 **추가 정보 → 실행**을 누르세요. SmartScreen이나 백신을 끄지 마세요. 보안 프로그램이 막으면 실행하지 말고 알려 주세요.
+이 프로그램에는 디지털 서명이 없습니다. 받은 곳을 믿을 수 있고 SHA-256이 같을 때만 **추가 정보 → 실행**을 누르세요. SmartScreen이나 백신을 끄지 마세요. 보안 프로그램이 막으면 실행하지 마세요.
 :::
 
-검은 창이 Reelium입니다. 쓰는 동안 닫지 말고, 끝낼 때는 그 창에서 `Ctrl+C`를 누르세요.
+## macOS (Apple 실리콘, 프리뷰) {#macos}
+
+1. 파일을 받은 폴더에서 터미널을 열고 새 폴더에 풉니다.
+
+```sh
+mkdir ~/Reelium
+tar -xzf reelium-portable-0.30.2-rc.1-macos-arm64.tar.gz -C ~/Reelium
+```
+
+2. Finder에서 `Reelium` 폴더의 `reelium`을 더블클릭합니다. 터미널 창이 열리고 이어서 브라우저가 열립니다. 터미널에서 `cd ~/Reelium && ./reelium`으로 실행해도 됩니다.
+
+::: warning "Apple이 확인할 수 없음" 창이 나올 수 있습니다
+이 프로그램에는 Apple의 공증이 없습니다. 창을 닫고, 받은 곳을 믿을 수 있고 SHA-256이 같을 때만 **시스템 설정 → 개인정보 보호 및 보안** 아래쪽에서 reelium의 **그래도 열기**를 누르세요. macOS의 보안 기능 전체를 끄지 마세요.
+:::
+
+영상 폴더나 외장 디스크에 접근해도 되는지 물으면 허용합니다. 거절했다면 **시스템 설정 → 개인정보 보호 및 보안 → 파일 및 폴더**에서 터미널을 허용합니다.
+
+## Linux (x64·ARM64, 프리뷰) {#linux}
+
+glibc 2.35 이상이 필요합니다. `ldd --version`의 첫 줄로 확인합니다. ARM64는 아래의 `x64`를 `arm64`로 바꿉니다.
+
+```sh
+mkdir ~/Reelium
+tar -xzf reelium-portable-0.30.2-rc.1-linux-x64.tar.gz -C ~/Reelium
+cd ~/Reelium && ./reelium
+```
+
+`permission denied`가 나오면 `chmod +x reelium`을 한 번 실행합니다. 화면이 없는 컴퓨터라면 [서버로 쓰기](docker.md)를 보세요.
+
+## Docker {#docker}
+
+설치 순서가 다릅니다. [서버로 쓰기: 헤드리스와 Docker](docker.md#docker)를 따르세요.
+
+## 실행 중에는
+
+열린 창(Windows의 검은 창, macOS·Linux의 터미널)이 Reelium입니다. 쓰는 동안 닫지 말고, 끝낼 때는 그 창에서 `Ctrl+C`를 누르세요. macOS도 Command가 아니라 `Ctrl+C`입니다.
+
+이 안내의 다른 쪽에서 `reelium.exe`나 `.\reelium.exe`라고 적은 것은 macOS와 Linux에서 `reelium`, `./reelium`입니다. "검은 창"은 터미널 창입니다.
 
 다음: [첫 실행과 초기 설정](setup.md)

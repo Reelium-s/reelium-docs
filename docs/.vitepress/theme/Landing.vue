@@ -1,24 +1,31 @@
 <script setup>
 import { withBase } from 'vitepress';
+import { release } from '../release.mjs';
 const to = (p) => withBase(p);
 const features = [
   { title: '작품·배우 탐색', link: '/guide/browse', text: '품번이 떠오르지 않아도 배우, 장르, 태그, 평점, 즐겨찾기로 다시 찾습니다.' },
-  { title: '플레이어와 자막', link: '/guide/playback', text: '브라우저나 쓰던 플레이어로 재생합니다. PotPlayer를 권장합니다. 자막은 영상 옆 파일을 인식하고 검색해 받을 수 있습니다.' },
+  { title: '플레이어와 자막', link: '/guide/playback', text: '브라우저나 쓰던 플레이어로 재생합니다. Windows는 PotPlayer, macOS와 Linux는 VLC를 권장합니다. 자막은 영상 옆 파일을 인식하고 검색해 받을 수 있습니다.' },
   { title: '로컬 AI 번역', link: '/guide/translation', text: '내 PC의 Ollama 모델로 제목과 설명을 번역합니다. Ollama와 모델은 따로 설치해야 합니다.' },
   { title: '모바일·원격 접속', link: '/guide/remote', text: '켜면 같은 네트워크나 내 VPN의 휴대폰·태블릿에서 PC의 라이브러리를 봅니다. 기본은 꺼짐입니다.' },
   { title: '보호 모드', link: '/guide/privacy', text: '주변 사람이 볼 수 있을 때 화면의 이미지와 일부 정보를 가립니다. 접근 제한 기능은 아닙니다.' },
-  { title: '백업과 이전', link: '/data/backup', text: '데이터를 ZIP 하나로 백업하고 복원하거나 다른 PC로 옮깁니다. 영상 파일은 들어가지 않습니다.' }
+  { title: '백업과 복원', link: '/data/backup', text: '데이터를 ZIP 하나로 백업하고 그 파일로 복원합니다. 영상 파일은 들어가지 않습니다.' }
+];
+const platforms = [
+  { title: 'Windows', level: '기본 지원', link: '/start/install#windows', text: 'Windows 11 x64. ZIP을 풀고 바로 실행합니다. PotPlayer, VLC, MPC-BE로 재생합니다.' },
+  { title: 'macOS', level: '프리뷰', link: '/start/install#macos', text: 'Apple 실리콘 Mac. macOS 26에서 확인했습니다. 브라우저나 VLC로 재생합니다.' },
+  { title: 'Linux', level: '프리뷰', link: '/start/install#linux', text: 'x64와 ARM64, glibc 2.35 이상. 데스크톱에서도, 화면 없는 서버에서도 실행합니다.' },
+  { title: 'Docker', level: '프리뷰', link: '/start/docker', text: 'amd64와 arm64 이미지 파일. 영상 폴더는 읽기 전용으로 연결합니다.' }
 ];
 </script>
 
 <template>
   <div class="landing">
     <section class="hero">
-      <p class="status">공개 프리뷰 · 0.30.1-rc.2 · Windows 11 x64</p>
+      <p class="status">공개 프리뷰 · {{ release.version }} · Windows, macOS, Linux, Docker</p>
       <h1><span>모으는 건 당신이.</span><span>정리는 Reelium이.</span></h1>
       <p class="lead">품번 기반 자동 정리부터 작품 정보, 배우, 즐겨찾기, 재생까지. 내 PC에 만드는 나만의 영상 라이브러리.</p>
       <p class="actions">
-        <a class="primary" :href="to('/download')">Windows 다운로드</a>
+        <a class="primary" :href="to('/download')">다운로드</a>
         <a class="secondary" :href="to('/guide/library')">사용자 가이드</a>
       </p>
       <Shot name="works" narrow="m-works" dark alt="Reelium의 작품 목록 화면" caption="실제 화면입니다. 작품과 그림은 설명용으로 만든 예시입니다." />
@@ -45,6 +52,28 @@ const features = [
       </ul>
     </section>
 
+    <section aria-labelledby="where">
+      <h2 id="where">쓰는 컴퓨터에 맞춰</h2>
+      <ul class="features four">
+        <li v-for="p in platforms" :key="p.title">
+          <h3><a :href="to(p.link)">{{ p.title }}</a></h3>
+          <p class="level">{{ p.level }}</p>
+          <p>{{ p.text }}</p>
+        </li>
+      </ul>
+      <p class="more"><a :href="to('/support/limits')">확인한 환경과 확인하지 않은 환경</a></p>
+      <div class="pair">
+        <div>
+          <h3>PC를 바꿔도, 컬렉션은 그대로</h3>
+          <p>백업 ZIP 하나로 작품 정보, 이미지, 태그, 평점, 재생 기록을 Windows, macOS, Linux, Docker 사이에서 옮깁니다. 영상 파일은 따로 옮기고 새 위치를 이어 주면 됩니다. <a :href="to('/data/move')">옮기는 순서</a></p>
+        </div>
+        <div>
+          <h3>내 PC에서도, 홈 서버에서도</h3>
+          <p>쓰는 PC에서 바로 실행하거나, 화면 없는 Linux 컴퓨터나 Docker에 두고 다른 기기의 브라우저로 봅니다. <a :href="to('/start/docker')">서버로 쓰기</a></p>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="trust">
       <h2 id="trust">내 파일은 내 것으로 남습니다</h2>
       <dl class="trust">
@@ -60,10 +89,10 @@ const features = [
       <h2 id="now">지금 상태</h2>
       <table class="now">
         <tbody>
-          <tr><th>버전</th><td>0.30.1-rc.2 (공개 프리뷰, 정식 버전 아님)</td></tr>
-          <tr><th>지원 환경</th><td>Windows 11 x64, 포터블 ZIP</td></tr>
+          <tr><th>버전</th><td>{{ release.version }} (공개 프리뷰, 정식 버전 아님)</td></tr>
+          <tr><th>지원 환경</th><td>Windows 11 x64(기본 지원), macOS ARM64·Linux x64/ARM64·Docker amd64/arm64(프리뷰)</td></tr>
           <tr><th>배포</th><td>GitHub 릴리스에서 내려받습니다. <a :href="to('/download')">다운로드 안내</a></td></tr>
-          <tr><th>코드 서명</th><td>없습니다. Windows가 경고를 낼 수 있습니다.</td></tr>
+          <tr><th>코드 서명</th><td>없습니다. Windows와 macOS가 경고를 낼 수 있습니다.</td></tr>
         </tbody>
       </table>
       <p class="more"><a :href="to('/support/limits')">알려진 제한</a> · <a :href="to('/support/faq')">FAQ</a> · <a :href="to('/support/terms')">이용 안내</a></p>
@@ -100,6 +129,12 @@ p, dd, td, th { line-height: 1.7; }
 .features a:hover, .more a { color: var(--vp-c-brand-1); }
 .features h3 a::after { content: ' →'; color: var(--vp-c-brand-1); }
 .more { text-align: center; margin-top: 20px; font-weight: 600; }
+.four { grid-template-columns: repeat(4, 1fr); }
+.features .level { font-size: 13px; font-weight: 600; color: var(--vp-c-text-2); margin-bottom: 4px; }
+.pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; margin-top: 44px; }
+.pair h3 { font-size: 20px; }
+.pair p { color: var(--vp-c-text-2); margin: 0; }
+.pair a { color: var(--vp-c-brand-1); font-weight: 600; }
 .showcase { max-width: 580px; margin: 32px auto 0; }
 .trust { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 48px; }
 .trust dt { font-weight: 700; margin-bottom: 4px; }
@@ -109,7 +144,7 @@ p, dd, td, th { line-height: 1.7; }
 @media (max-width: 860px) {
   section { padding-top: 52px; }
   h2 { margin-bottom: 24px; }
-  .steps, .features, .trust { grid-template-columns: 1fr; gap: 18px; }
+  .steps, .features, .trust, .pair { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 480px) {
   .landing { padding-inline: 16px; }

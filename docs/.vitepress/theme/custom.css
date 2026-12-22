@@ -13,7 +13,8 @@
   --vp-c-bg-alt: #0b0e14;
   --vp-c-bg-soft: #171b24;
 }
-body { word-break: keep-all; overflow-wrap: anywhere; }
+/* off: the font would draw the x of "11 x64" as a multiplication sign */
+body { word-break: keep-all; overflow-wrap: anywhere; font-variant-ligatures: none; }
 
 .shot { margin: 20px 0 24px; }
 .shot a { display: block; }

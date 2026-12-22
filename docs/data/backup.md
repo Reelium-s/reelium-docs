@@ -31,9 +31,9 @@
 
 어디에서 복원하느냐에 따라 시작 화면이 다릅니다. 가진 것이 ZIP 파일 하나면 됩니다. 백업 폴더를 통째로 옮길 필요가 없습니다.
 
-### 새로 설치한 Reelium에서
+### 새로 설치한 Reelium에서 {#restore-new}
 
-1. Reelium을 새 폴더에 풀고 `reelium.exe`를 실행합니다.
+1. Reelium을 새 폴더에 풀고 [실행](../start/install.md)합니다.
 2. **초기 설정 코드**를 묻는 화면이 나오면 검은 창에 나온 코드를 넣습니다.
 3. 초기 설정에서 **기존 백업 복원**을 고릅니다.
 4. **백업 ZIP 가져오기**로 가진 ZIP을 고릅니다.
@@ -70,25 +70,36 @@
 | 번역 | 설정은 옮겨집니다. 그 PC의 Ollama 연결과 모델을 확인합니다. |
 | 네트워크·파일 삭제 | 백업에 없어 그 설치의 값을 씁니다. 새 설치는 이 PC에서만 접속합니다. |
 
-## 다른 PC로 옮기기
+## 다른 컴퓨터로 옮기기
 
-1. 지금 PC에서 백업을 만들고 내려받습니다.
-2. ZIP을 새 PC로 옮기고, 영상 파일도 따로 옮깁니다.
-3. 새 PC에서 위 **새로 설치한 Reelium에서** 순서를 따릅니다.
-4. **복원한 뒤 확인할 것**을 확인합니다.
+Windows, macOS, Linux, Docker 사이에서도 백업 ZIP 하나로 옮깁니다. [다른 컴퓨터로 옮기기](move.md)를 따르세요.
 
 ## 명령으로 복원 {#restore-command}
 
 Reelium을 끝낸 뒤 설치 폴더에서 실행합니다. 한 번도 실행하지 않은 새 설치는 초기 설정 화면에서 복원하세요.
 
-```powershell
+`list`로 이름을 보고, `--dry-run`으로 확인만 한 뒤, `--confirm`으로 복원합니다.
+
+::: code-group
+
+```powershell [Windows]
 .\reelium.exe backup list
-```
-
-```powershell
 .\reelium.exe backup restore --dry-run <백업>
-```
-
-```powershell
 .\reelium.exe backup restore --confirm <백업>
 ```
+
+```sh [macOS·Linux]
+./reelium backup list
+./reelium backup restore --dry-run <백업>
+./reelium backup restore --confirm <백업>
+```
+
+```sh [Docker]
+docker compose stop
+docker compose run --rm reelium backup list
+docker compose run --rm reelium backup restore --dry-run <백업>
+docker compose run --rm reelium backup restore --confirm <백업>
+docker compose up -d
+```
+
+:::

@@ -4,19 +4,21 @@
 
 | 구분 | 파일·폴더 | 업데이트할 때 |
 |---|---|---|
-| 프로그램 | `reelium.exe`, `README.*.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `resources` | 새 ZIP으로 덮어씁니다 |
+| 프로그램 | `reelium.exe`(macOS·Linux는 `reelium`), `README.*.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, `resources` | 새 압축 파일로 덮어씁니다 |
 | 내 데이터 | `userdata`(데이터베이스, 설정, 이미지, 언어팩, 로그) | 그대로 둡니다 |
 | 내 설정 | `reelium.json`, `reelium-play.json`, `.reelium-first-run` | 그대로 둡니다 |
 | 백업 | `backups`(따로 정했으면 그 폴더) | 그대로 둡니다 |
 
 영상 파일은 내가 등록한 영상 폴더에 그대로 있습니다. 설치 폴더 안은 라이브러리로 등록할 수 없으며, 설치 폴더와 영상 폴더는 따로 두는 것을 권장합니다. 설치 폴더에 직접 넣은 파일은 [폴더를 지우면](update.md#remove) 함께 삭제됩니다.
 
+Docker에서는 프로그램이 이미지 안에 있고, 데이터·설정·백업은 [상태 폴더](../start/docker.md)에 있습니다.
+
 ## 원본 영상은 읽기만 합니다
 
 Reelium은 영상과 기존 파일을 옮기거나, 이름을 바꾸거나, 덮어쓰지 않습니다. 예외는 두 가지이며 둘 다 직접 요청할 때만입니다.
 
 1. 외부 자막을 받으면 영상 옆에 새 `.srt` 파일을 만듭니다.
-2. **영상 파일 삭제**를 설정에서 켠 경우(기본은 꺼짐), 비밀번호를 다시 입력한 뒤 고른 영상을 지웁니다.
+2. **영상 파일 삭제**를 설정에서 켠 경우(기본은 꺼짐), 비밀번호를 다시 입력한 뒤 고른 영상을 지웁니다. **Windows에서만** 되며 macOS, Linux, Docker는 켜도 지우지 않습니다.
 
 ## 지우는 세 가지는 서로 다릅니다 {#delete-kinds}
 
