@@ -9,4 +9,4 @@ export function useLang() {
     to: (path) => withBase((en ? '/en' : '') + path)
   };
 }
-export const LEVEL = { full: { ko: '기본 지원', en: 'Fully supported' }, preview: { ko: '프리뷰', en: 'Preview' } };
+export const LEVEL = { full: { ko: '기본 지원', en: 'Primary' }, preview: { ko: '프리뷰', en: 'Preview' } };

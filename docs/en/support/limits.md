@@ -8,7 +8,7 @@ description: Systems Reelium supports, what has and has not been tested, system 
 
 | System | Status | Checked on | Not checked |
 |---|---|---|---|
-| Windows 11 x64 | **Fully supported** | The development PC, for every new version | Other PCs, how security software reacts |
+| Windows 11 x64 | **Primary** | The development PC, for every new version | Other PCs, how security software reacts |
 | macOS (Apple silicon) | Preview | One Mac with macOS 26 | macOS 13 to 15, real external disks |
 | Linux x64 | Preview | Ubuntu 22.04 and 24.04, Debian 12 (virtual machines, containers) | Real Linux computers, other distributions, XFS and Btrfs |
 | Linux ARM64 | Preview | A virtual machine with Ubuntu 24.04 | Real ARM64 hardware |

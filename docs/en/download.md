@@ -55,7 +55,7 @@ Safari has already unpacked the outer layer, so its SHA-256 cannot be compared. 
 
 ## Supported systems
 
-**Fully supported** means the system is tested directly for every new version. **Preview** means it was checked only in the environments we list. [Supported systems and known limits](support/limits.md) says what was checked and what was not.
+**Primary** means the system is tested directly for every new version. **Preview** means it was checked only in the environments we list. [Supported systems and known limits](support/limits.md) says what was checked and what was not.
 
 There is no package for Intel Macs, Windows on ARM64, Windows 10 or NAS devices. Nothing is installed on phones and tablets: they [connect with a browser](guide/remote.md) to a running Reelium.
 
