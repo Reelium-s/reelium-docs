@@ -5,7 +5,7 @@ const repo = 'https://github.com/Reelium-s/reelium-release/releases';
 
 export const release = {
   version: '0.30.2-rc.1',
-  published: false,
+  published: true,
   page: `${repo}/tag/v0.30.2-rc.1`,
   base: `${repo}/download/v0.30.2-rc.1/`,
   files: [
