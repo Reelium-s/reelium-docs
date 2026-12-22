@@ -2,8 +2,8 @@
 // `indexing` is the one switch: with false every page says noindex and there is no sitemap.
 // It has been on since 2026-12-23, with approval. The 404 page and the Korean-only stub stay noindex.
 export const indexing = true;
-// the code of Google Search Console's "HTML tag" method: public by design, empty until there is one
-const googleVerification = '';
+// the code of Google Search Console's "HTML tag" method: public by design
+const googleVerification = 'VYMUmFG282gOqs_W-kWB_3jkBDXa2scl4Zf_ALeGVls';
 
 export const site = 'https://reelium-s.github.io/reelium-docs/';
 const KOREAN_ONLY = ['journey.md']; // no English text: its English page only says so
