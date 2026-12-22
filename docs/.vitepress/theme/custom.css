@@ -43,3 +43,8 @@ body { word-break: keep-all; overflow-wrap: anywhere; font-variant-ligatures: no
 
 .vp-doc a.download-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--vp-button-brand-bg); color: var(--vp-button-brand-text); text-decoration: none; }
 .vp-doc a.download-btn:hover { background: var(--vp-button-brand-hover-bg); }
+
+/* the download page: no side columns, room for the cards, text at a readable width */
+.Layout.download-page .VPDoc:not(.has-sidebar) .container, .Layout.download-page .VPDoc:not(.has-sidebar) .container .content, .Layout.download-page .VPDoc:not(.has-sidebar) .container .content-container { max-width: 1040px; }
+.Layout.download-page .VPDoc:not(.has-sidebar) .container .content { padding-inline: 0; }
+.download-page .vp-doc > div > :not(.downloads) { max-width: 720px; }
