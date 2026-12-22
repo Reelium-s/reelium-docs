@@ -4,7 +4,7 @@ description: Where to find each setting of Reelium after the first setup.
 
 # Change settings later
 
-Where to go when you skipped the setup guide or want to change something. The names are those of 0.30.2-rc.1.
+Where to go when you skipped the setup guide or want to change something. The names are those of 0.30.3-rc.1.
 
 | What you want to do | Where |
 |---|---|

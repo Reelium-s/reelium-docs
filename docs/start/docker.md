@@ -34,10 +34,10 @@ ssh -L 8765:127.0.0.1:8765 <서버>
 SHA-256을 확인한 뒤 읽습니다. ARM64는 `amd64`를 `arm64`로 바꿉니다.
 
 ```sh
-docker load -i reelium-image-0.30.2-rc.1-amd64.tar.gz
+docker load -i reelium-image-0.30.3-rc.1-amd64.tar.gz
 ```
 
-`Loaded image: reelium:0.30.2-rc.1-amd64`처럼 나온 이름을 3번에서 씁니다.
+`Loaded image: reelium:0.30.3-rc.1-amd64`처럼 나온 이름을 3번에서 씁니다.
 
 ### 2. 상태 폴더 만들기
 
@@ -55,7 +55,7 @@ cd ~/reelium
 `compose.yaml` 옆에 `.env` 파일을 만듭니다. 폴더는 전체 경로로 적습니다.
 
 ```ini
-REELIUM_IMAGE=reelium:0.30.2-rc.1-amd64
+REELIUM_IMAGE=reelium:0.30.3-rc.1-amd64
 REELIUM_STATE=/srv/reelium/state
 REELIUM_MEDIA=/srv/videos
 REELIUM_UID=1000

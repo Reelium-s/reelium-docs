@@ -4,7 +4,7 @@ description: Answers for Reelium problems with starting, signing in, scanning, c
 
 # FAQ and troubleshooting
 
-For version 0.30.2-rc.1 · Windows, macOS, Linux, Docker
+For version 0.30.3-rc.1 · Windows, macOS, Linux, Docker
 
 "Console window" is the black window on Windows. On macOS and Linux look at the Terminal window, with Docker at `docker compose logs`.
 

@@ -6,6 +6,12 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## 0.30.3
+
+- If no language was chosen, the interface opens in the language of the browser, or in English if Reelium does not have it. A stored language stays.
+- The start guide of a new installation offers the metadata language. It suggests the language of the interface and changes only when you save it.
+- The data structure and backup format are the same as in 0.30.2.
+
 ## 0.30.2
 
 - Files for macOS (Apple silicon), Linux (x64, ARM64) and Docker (amd64, arm64) are released together as a public preview. Features and screens on Windows are unchanged.
