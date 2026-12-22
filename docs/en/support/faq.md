@@ -130,4 +130,4 @@ An earlier program cannot restore a backup made by a newer version. You can chec
 
 ## Contact
 
-See [Feedback](feedback.md) and [Supported systems and known limits](limits.md).
+[Support](feedback.md) says where to report a bug, suggest a feature or ask a question. See also [Supported systems and known limits](limits.md).

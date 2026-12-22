@@ -100,7 +100,7 @@ export const ko = {
     ['배포', 'GitHub 릴리스에서 내려받습니다.'],
     ['코드 서명', '없습니다. Windows와 macOS가 경고를 낼 수 있습니다.']
   ],
-  links: [['/support/limits', '알려진 제한'], ['/support/faq', 'FAQ'], ['/support/terms', '이용 안내'], ['/journey', '개발 여정']]
+  links: [['/support/limits', '알려진 제한'], ['/support/faq', 'FAQ'], ['/support/feedback', '사용자 지원'], ['/support/terms', '이용 안내'], ['/journey', '개발 여정']]
 };
 
 export const en = {
@@ -203,5 +203,5 @@ export const en = {
     ['Where to get it', 'From GitHub Releases.'],
     ['Code signing', 'None. Windows and macOS may show a warning.']
   ],
-  links: [['/support/limits', 'Known limits'], ['/support/faq', 'FAQ'], ['/support/terms', 'Terms of use'], ['/journey', 'Development journey (Korean)']]
+  links: [['/support/limits', 'Known limits'], ['/support/faq', 'FAQ'], ['/support/feedback', 'Support'], ['/support/terms', 'Terms of use'], ['/journey', 'Development journey (Korean)']]
 };

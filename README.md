@@ -48,6 +48,10 @@ VitePress 1.6.4를 고정해 씁니다. 그 하위의 Vite 5에는 알려진 취
 
 한국어는 `docs/`, 영어는 같은 경로로 `docs/en/`에 있습니다. 한쪽을 고치면 다른 쪽도 고칩니다. 버전·파일·해시는 `release.mjs`와 `cli.mjs`, 메뉴는 `config.mjs`, 소개 페이지의 글은 `theme/landing-text.mjs` 한 곳에서 두 언어가 함께 씁니다. 영어 화면은 `docs/public/screens/en/`에 같은 이름으로 둡니다. 개발 여정은 한국어만 있습니다. `check`가 짝이 없는 쪽, 겹치는 제목·설명, 영어 쪽의 한국어를 찾습니다.
 
+## 사용자 지원
+
+본체, CLI, 문서의 문의는 [reelium-release](https://github.com/Reelium-s/reelium-release)의 Issues와 Discussions에서 받습니다. 이 저장소에서는 이슈를 받지 않습니다. 사용자 안내는 `docs/support/feedback.md`와 영어 쪽에 있습니다.
+
 ## 검색 노출
 
 2026-12-23에 승인을 받아 켰습니다. `docs/.vitepress/seo.mjs`의 `indexing`이 스위치이며, `false`로 바꾸고 배포하면 모든 쪽이 다시 `noindex`가 되고 `sitemap.xml`이 없어집니다. 404와 영어 개발 여정 안내(한국어만 있는 자료)는 항상 `noindex`입니다.

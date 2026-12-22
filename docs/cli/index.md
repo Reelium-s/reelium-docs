@@ -67,3 +67,4 @@ CLI는 Reelium을 원격으로 조종하지 않습니다. 실행 중인 Reelium�
 | AI 에이전트에게 맡기는 방법 | [AI 전달 가이드](ai.md) |
 | 전체 명령과 JSON 형식 | [명령과 JSON](commands.md) |
 | 내 백업을 다룰 수 있는지 | [버전과 호환성](compatibility.md) |
+| 버그 신고, 기능 제안, 질문 | [사용자 지원](../support/feedback.md) |

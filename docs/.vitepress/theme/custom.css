@@ -57,3 +57,8 @@ body { word-break: keep-all; overflow-wrap: anywhere; font-variant-ligatures: no
 .cli-page .vp-doc td code { display: inline-block; }
 .cli-page .vp-doc :is(.language-sh, .language-powershell, .language-text) code { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cli-page .vp-doc .language-sh .line > span { display: inline-block; }
+
+/* a small tablet: the top menu keeps to one screen with the arrow of its Support entry */
+@media (min-width: 768px) and (max-width: 840px) {
+  .VPNavBarMenu .VPNavBarMenuLink, .VPNavBarMenu .VPNavBarMenuGroup > .button { padding: 0 9px; }
+}

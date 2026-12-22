@@ -67,5 +67,6 @@ The new ZIP does not contain what you changed in Reelium after making the origin
 | How to hand it to an AI agent | [Working with an AI agent](ai.md) |
 | All commands and the JSON format | [Commands and JSON](commands.md) |
 | Whether it can handle your backup | [Versions and compatibility](compatibility.md) |
+| Where to report a bug, suggest or ask | [Support](../support/feedback.md) |
 
 The commands, help and messages of the program are in English. The documents inside its ZIP are mostly in Korean for now.

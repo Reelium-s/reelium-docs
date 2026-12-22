@@ -32,4 +32,5 @@ Reelium은 개인이 보유한 영상 자료를 관리하는 소프트웨어입�
 - 이 사이트에는 분석·추적 스크립트가 없고 계정도 없습니다. 검색은 브라우저 안에서 이루어지며, 고른 테마는 그 브라우저에 저장됩니다.
 - 이 사이트는 GitHub Pages로 공개되어 있으며, 호스팅을 맡는 GitHub이 접속 IP 같은 접속 기록을 처리할 수 있습니다. [GitHub 개인정보 처리방침](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - Reelium 프로그램은 피드백이나 오류를 자동으로 보내지 않습니다.
+- 문의는 GitHub의 Issues와 Discussions에서 받습니다. 거기에 올린 글은 공개되며 GitHub의 약관과 개인정보 처리방침을 따릅니다.
 - 피드백을 받을 때 영상 파일 이름, 개인 폴더 경로, API 키, 비밀번호, 백업 ZIP을 요구하지 않습니다.

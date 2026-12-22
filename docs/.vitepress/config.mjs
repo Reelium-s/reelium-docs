@@ -41,7 +41,7 @@ const MENU = [
   ['지원과 제품 정보', 'Support and product', [
     ['/support/faq', 'FAQ와 문제 해결', 'FAQ and troubleshooting'],
     ['/support/limits', '지원 환경과 알려진 제한', 'Supported systems and limits'],
-    ['/support/feedback', '피드백 보내기', 'Feedback'],
+    ['/support/feedback', '사용자 지원', 'Support'],
     ['/support/changelog', '변경 이력', 'Changelog'],
     ['/journey', '개발 여정', 'Development journey (Korean)'],
     ['/support/terms', '이용 안내', 'Terms of use'],
@@ -53,11 +53,18 @@ const sidebar = (en) => MENU.map(([ko, english, pages]) => ({
   text: en ? english : ko,
   items: pages.map(([path, name, englishName]) => ({ text: en ? englishName : name, link: (en ? '/en' : '') + path }))
 }));
-const nav = (at, [start, guide, data, faq, download]) => [
+const RELEASE = 'https://github.com/Reelium-s/reelium-release';
+const nav = (at, [start, guide, data, support, download], [help, faq, limits, issues, ask]) => [
   { text: start, link: `${at}/start/`, activeMatch: `^${at}/start/` },
   { text: guide, link: `${at}/guide/library`, activeMatch: `^${at}/(guide|cli)/` },
   { text: data, link: `${at}/data/`, activeMatch: `^${at}/data/` },
-  { text: faq, link: `${at}/support/faq`, activeMatch: `^${at}/support/` },
+  { text: support, activeMatch: `^${at}/support/`, items: [
+    { text: help, link: `${at}/support/feedback` },
+    { text: faq, link: `${at}/support/faq` },
+    { text: limits, link: `${at}/support/limits` },
+    { text: issues, link: `${RELEASE}/issues/new/choose` },
+    { text: ask, link: `${RELEASE}/discussions` }
+  ] },
   { text: download, link: `${at}/download` }
 ];
 
@@ -74,7 +81,8 @@ export default defineConfig({
       lang: 'ko-KR',
       description: '내 PC의 영상을 품번으로 정리하고 찾아서 바로 재생하는 개인 영상 라이브러리. Windows, macOS, Linux, Docker',
       themeConfig: {
-        nav: nav('', ['시작하기', '사용자 가이드', '데이터 관리', 'FAQ', '다운로드']),
+        nav: nav('', ['시작하기', '사용자 가이드', '데이터 관리', '지원', '다운로드'],
+          ['사용자 지원 안내', 'FAQ와 문제 해결', '지원 환경과 알려진 제한', '버그 신고·기능 제안', '질문·토론']),
         sidebar: sidebar(false),
         outline: { level: [2, 3], label: '이 페이지의 내용' },
         docFooter: { prev: '이전', next: '다음' },
@@ -94,7 +102,8 @@ export default defineConfig({
       lang: 'en-US',
       description: 'A self-hosted library for the videos you own: sorted by code, easy to browse, ready to play. Windows, macOS, Linux and Docker',
       themeConfig: {
-        nav: nav('/en', ['Get started', 'User guide', 'Your data', 'FAQ', 'Download']),
+        nav: nav('/en', ['Get started', 'User guide', 'Your data', 'Support', 'Download'],
+          ['Where to get help', 'FAQ and troubleshooting', 'Supported systems and limits', 'Report a bug or suggest', 'Questions and discussion']),
         sidebar: sidebar(true),
         outline: { level: [2, 3], label: 'On this page' },
         notFound: { title: 'Page not found', quote: 'Please check the address.', linkText: 'Go to the start page' },

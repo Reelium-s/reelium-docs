@@ -34,4 +34,5 @@ Where no terms have been set, publication on this site alone is no permission to
 - This site has no analytics or tracking scripts and no accounts. Search runs inside your browser, and the theme you choose is stored in that browser.
 - The site is published with GitHub Pages. GitHub, as the host, may process access records such as IP addresses. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - The Reelium program does not send feedback or errors automatically.
+- Reports and questions are taken in GitHub Issues and Discussions. What you post there is public, and the terms and privacy statement of GitHub apply.
 - When we take feedback, we do not ask for video file names, personal folder paths, API keys, passwords or backup ZIPs.

@@ -62,6 +62,6 @@ There is no package for Intel Macs, Windows on ARM64, Windows 10 or NAS devices.
 ## Good to know
 
 - Reelium does not guarantee that you may use the outside providers. Check the terms of each site first.
-- We do not promise individual support for the public preview.
+- We do not promise individual support for the public preview. Report bugs and ask questions through [Support](support/feedback.md).
 - The Docker image is not on a registry. Load the downloaded file with `docker load`.
 - The "Source code" archives that GitHub creates hold the files of the release repository, not the source code of the product.
