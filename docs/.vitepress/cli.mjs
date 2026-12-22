@@ -25,7 +25,9 @@ export const cli = {
   // what a backup has to be: from the program itself, and the first Reelium that makes such a one
   formats: contract.backup_formats.join('·'),
   schemas: contract.database_schemas.map((s) => `${s.upstream}/${s.reelium}`).join(', '),
-  reelium: '0.29.3'
+  reelium: '0.29.3',
+  // the newest Reelium known to make such backups: check it at each release of Reelium
+  tested: '0.30.2-rc.1'
 };
 
 if (cli.published && cli.files.some((f) => !f.bytes || !f.sha256)) throw new Error('cli.mjs: published without the size and hash of every file');

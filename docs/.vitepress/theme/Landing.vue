@@ -32,7 +32,12 @@ const cliPoints = [
   ['원본 보호', '원본 백업, 실행 중인 Reelium, 영상 파일은 바꾸지 않습니다.'],
   ['일괄 편집', '작품·배우 정보, 번역, 이미지, 태그를 파일 하나로 고칩니다.'],
   ['미리 보기와 검증', '적용하기 전에 결과를 확인하고, 만든 백업을 다시 검사합니다.'],
-  ['JSON 자동화', '모든 결과가 JSON이라 스크립트와 AI 에이전트가 읽기 쉽습니다.']
+  ['JSON 자동화', '모든 결과가 JSON이라 스크립트로 반복하기 쉽습니다.']
+];
+const cliRoles = [
+  ['AI 에이전트', '규격을 확인하고, 대상을 찾고, 변경 계획과 미리 보기 결과를 보고합니다.'],
+  ['사용자', '결과를 검토하고, 적용할 범위를 승인합니다.'],
+  ['Reelium CLI', '넘겨받은 변경을 검사하고, 잠금과 사용자값을 지킵니다.']
 ];
 const cliFlow = [
   ['백업 복사', 'Reelium에서 만든 백업 ZIP을 복사합니다.'],
@@ -126,24 +131,26 @@ const cliFlow = [
       <p class="intro"><strong>Reelium CLI</strong>는 백업 데이터를 명령줄에서 분석하고 편집하는 선택 도구입니다. 반복되는 작품 정보 정리와 일괄 편집에 쓰고, AI 에이전트에게 맡길 수도 있습니다. <span>{{ cli.published ? '공개 프리뷰' : '공개 준비 중' }} · {{ cli.version }}</span></p>
       <div class="cli-main">
         <figure>
-          <Terminal :command="demo.command" :output="demo.output" />
-          <figcaption>빠진 제목 번역 5건을 적용하기 전에 확인한 실제 출력입니다. 작품은 설명용 예시입니다.</figcaption>
+          <Terminal :command="demo.command" :output="demo.output" :only="['dry_run', 'applied', 'counts', 'requested', 'add', 'rejected']" />
+          <figcaption>빠진 제목 번역 5건을 넣기 전에 미리 본 결과입니다. 5건 모두 추가할 수 있고, 아직 적용하지 않았습니다. 실제 출력에서 발췌했으며 작품은 설명용 예시입니다.</figcaption>
         </figure>
         <dl class="points">
           <div v-for="[name, text] in cliPoints" :key="name"><dt>{{ name }}</dt><dd>{{ text }}</dd></div>
         </dl>
       </div>
+      <div class="agent">
+        <h3>하고 싶은 일을 말로 적으면, AI 에이전트가 명령으로 옮깁니다</h3>
+        <p>Claude Code, Codex처럼 명령을 실행하는 외부 에이전트와 함께 쓸 수 있습니다. CLI에 AI가 들어 있지는 않습니다.</p>
+        <blockquote>한국어 제목 번역이 빠진 작품을 찾아줘. 내가 직접 고친 번역은 건드리지 말고, 적용하기 전에 검토할 수 있게 해줘.</blockquote>
+        <dl>
+          <div v-for="[name, text] in cliRoles" :key="name"><dt>{{ name }}</dt><dd>{{ text }}</dd></div>
+        </dl>
+        <p class="go"><a :href="to('/cli/ai')">복사해서 쓰는 프롬프트 보기</a></p>
+      </div>
       <ol class="flow">
         <li v-for="[name, text] in cliFlow" :key="name"><h3>{{ name }}</h3><p>{{ text }}</p></li>
       </ol>
       <p class="note">복원은 합치기가 아니라 교체입니다. 백업한 뒤 Reelium에서 바꾼 내용은 복원하면 사라질 수 있습니다.</p>
-      <div class="ask">
-        <blockquote>한국어 제목 번역이 빠진 작품을 찾아줘. 내가 직접 고친 번역은 건드리지 말고, 적용하기 전에 검토할 수 있게 해줘.</blockquote>
-        <div>
-          <h3>AI 에이전트에게 맡긴다면</h3>
-          <p>Claude Code, Codex 같은 외부 에이전트가 이 요청을 명령으로 옮깁니다. 범위와 적용은 사용자가 정하고, CLI는 잠금과 사용자값을 지킵니다. CLI에 AI가 들어 있지는 않습니다.</p>
-        </div>
-      </div>
       <p class="more"><a :href="to('/cli/guide')">CLI 사용자 가이드</a> · <a :href="to('/cli/ai')">AI 전달 가이드</a> · <a :href="to('/download#cli')">CLI 다운로드{{ cli.published ? '' : ' 상태' }}</a></p>
     </section>
 
@@ -222,15 +229,22 @@ p, dd, td, th { line-height: 1.7; }
 .flow h3::before { content: counter(flow) '. '; color: var(--vp-c-brand-1); }
 .flow p { margin: 0; font-size: 15px; color: var(--vp-c-text-2); }
 .cli .note { text-align: center; }
-.ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 44px; align-items: center; margin-top: 40px; }
-.ask blockquote { margin: 0; padding: 18px 22px; border-radius: 10px; background: var(--vp-c-brand-soft); line-height: 1.7; }
-.ask p { margin: 0; color: var(--vp-c-text-2); }
+.agent { margin-top: 44px; padding: 28px 32px; border-radius: 12px; background: var(--vp-c-bg-soft); }
+.agent h3 { font-size: 20px; }
+.agent p { margin: 0; color: var(--vp-c-text-2); }
+.agent blockquote { margin: 18px 0 22px; padding: 4px 0 4px 18px; border-left: 3px solid var(--vp-c-brand-1); font-size: 17px; line-height: 1.7; }
+.agent dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.agent dt { font-weight: 700; color: var(--vp-c-brand-1); }
+.agent dd { margin: 2px 0 0; font-size: 15px; color: var(--vp-c-text-2); }
+.agent .go { margin-top: 12px; }
+.agent .go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--vp-c-brand-1); }
 @media (max-width: 860px) {
   section { padding-top: 52px; }
   h2 { margin-bottom: 24px; }
-  .steps, .features, .trust, .pair, .cli-main, .ask { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .steps, .features, .trust, .pair, .cli-main, .agent dl { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 32px; }
   .flow li:not(:last-child)::after { content: none; }
+  .agent { padding: 22px 20px; margin-top: 32px; }
 }
 @media (max-width: 480px) {
   .landing { padding-inline: 16px; }

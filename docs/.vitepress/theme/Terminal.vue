@@ -1,12 +1,21 @@
 <script setup>
-// A real run of the program: `command` and `output` are kept as they were.
-defineProps({ command: String, output: String });
+import { computed } from 'vue';
+
+// A real run of the program. `output` is what it printed; `only` names the JSON fields whose lines
+// are shown, and a line ends in "…" where the ones after it are left out.
+const props = defineProps({ command: String, output: String, only: Array });
+const shown = computed(() => {
+  const all = props.output.split('\n');
+  const kept = all.map((line, i) => i).filter((i) => props.only.some((name) => all[i].includes(`"${name}":`)));
+  const indent = Math.min(...kept.map((i) => all[i].search(/\S/)));
+  return kept.map((i, n) => all[i].slice(indent) + (kept[n + 1] === i + 1 ? '' : ' …')).join('\n');
+});
 </script>
 
 <template>
-  <div class="terminal" role="group" aria-label="실제 실행 결과">
+  <div class="terminal" role="group" aria-label="실제 실행 결과에서 발췌">
     <p class="bar" aria-hidden="true"><i /><i /><i /></p>
-    <pre tabindex="0"><code><b>&gt; {{ command }}</b>{{ output }}</code></pre>
+    <pre tabindex="0"><code><b>&gt; {{ command }}</b>{{ shown }}</code></pre>
   </div>
 </template>
 

@@ -25,7 +25,7 @@ const size = (n) => `${(n / 1048576).toFixed(1)} MiB`;
         </template>
       </div>
       <dl>
-        <div><dt>다루는 백업</dt><dd>Reelium {{ cli.reelium }} 이상에서 만든 백업 ZIP. <a :href="withBase('/cli/compatibility')">버전과 호환성</a></dd></div>
+        <div><dt>다루는 백업</dt><dd>데이터베이스 버전(DB Schema) <strong>{{ cli.schemas }}</strong>, 백업 형식(Backup Format) <strong>{{ cli.formats }}</strong>. 두 조건을 모두 만족해야 합니다. Reelium {{ cli.reelium }}부터 {{ cli.tested }}까지의 백업이 여기에 해당합니다. <a :href="withBase('/cli/compatibility')">버전과 호환성</a></dd></div>
         <div><dt>설치</dt><dd>압축을 풀고 바로 실행합니다. <a :href="withBase('/cli/guide#install')">설치와 실행</a></dd></div>
       </dl>
       <details v-if="cli.published">

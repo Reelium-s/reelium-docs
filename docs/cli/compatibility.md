@@ -16,9 +16,9 @@ CLI가 내 백업을 다룰 수 있는지는 Reelium의 버전 번호가 아니�
 
 | 항목 | CLI {{ cli.version }} |
 |---|---|
-| 백업 형식 | {{ cli.formats }} |
-| 데이터베이스 버전 | {{ cli.schemas }} |
-| 이 백업을 만드는 Reelium | {{ cli.reelium }} 이상 |
+| 백업 형식(Backup Format) | {{ cli.formats }} |
+| 데이터베이스 버전(DB Schema) | {{ cli.schemas }} |
+| 이 백업을 만드는 Reelium | {{ cli.reelium }} ~ {{ cli.tested }} |
 | 백업 종류 | **지금 백업**으로 만든 ZIP |
 
 - 언어팩을 쓰면 형식 5, 쓰지 않으면 형식 4입니다. 둘 다 다룹니다.
