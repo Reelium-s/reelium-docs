@@ -34,6 +34,7 @@ const sidebar = [
     { text: '지원 환경과 알려진 제한', link: '/support/limits' },
     { text: '피드백 보내기', link: '/support/feedback' },
     { text: '변경 이력', link: '/support/changelog' },
+    { text: '개발 여정', link: '/journey' },
     { text: '이용 안내', link: '/support/terms' },
     { text: '라이선스와 고지', link: '/support/license' },
     { text: '다운로드 안내', link: '/download' }

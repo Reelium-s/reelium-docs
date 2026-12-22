@@ -114,7 +114,7 @@ const needs = [
           <tr><th>코드 서명</th><td>없습니다. Windows와 macOS가 경고를 낼 수 있습니다.</td></tr>
         </tbody>
       </table>
-      <p class="more"><a :href="to('/support/limits')">알려진 제한</a> · <a :href="to('/support/faq')">FAQ</a> · <a :href="to('/support/terms')">이용 안내</a></p>
+      <p class="more"><a :href="to('/support/limits')">알려진 제한</a> · <a :href="to('/support/faq')">FAQ</a> · <a :href="to('/support/terms')">이용 안내</a> · <a :href="to('/journey')">개발 여정</a></p>
     </section>
   </div>
 </template>
