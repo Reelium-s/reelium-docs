@@ -1,7 +1,7 @@
 // What search engines and link previews read, for every page and both languages.
-// `indexing` is the one switch: while it is false every page says noindex and there is no sitemap.
-// Turning it on needs its own approval (AGENTS.md). DOCS_INDEXING=1 builds that state to look at it.
-export const indexing = false || process.env.DOCS_INDEXING === '1';
+// `indexing` is the one switch: with false every page says noindex and there is no sitemap.
+// It has been on since 2026-12-23, with approval. The 404 page and the Korean-only stub stay noindex.
+export const indexing = true;
 // the code of Google Search Console's "HTML tag" method: public by design, empty until there is one
 const googleVerification = '';
 

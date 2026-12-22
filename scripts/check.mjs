@@ -98,13 +98,14 @@ for (const n of pages) {
   }
   if (canonical.length !== 1 || canonical[0] !== site + n.replace(/(^|\/)index\.html$/, '$1')) problems.add(`${n}: wrong canonical address`);
   if (!indexing && !/<meta name="robots" content="noindex"/.test(html)) problems.add(`${n}: noindex is missing`);
+  if (indexing && n !== 'en/journey.html' && /<meta name="robots"/.test(html)) problems.add(`${n}: noindex while indexing is on`);
   if (n.startsWith('en/')) {
     let text = html.slice(html.indexOf('<main')).split('</main>')[0].replace(/<[^>]*>/g, ' ');
     for (const word of KOREAN_HERE[n] ?? []) text = text.replaceAll(word, '');
     if (/[가-힣]/.test(text)) problems.add(`${n}: Korean text on an English page`);
   }
 }
-if (!indexing && names.includes('sitemap.xml')) problems.add('built site: a sitemap while indexing is off');
+if (indexing !== names.includes('sitemap.xml')) problems.add(`built site: the sitemap does not fit indexing ${indexing}`);
 
 // 3. every commit that would become public: people, messages and every file that ever existed
 const commits = git('rev-list', '--all').split('\n').filter(Boolean);
