@@ -23,8 +23,16 @@ import { cli } from '../.vitepress/cli.mjs';
 Get-FileHash .\reelium-cli-{{ cli.version }}-windows-x64.zip -Algorithm SHA256
 ```
 
-```sh-vue [Linux]
+```sh-vue [macOS]
+shasum -a 256 reelium-cli-{{ cli.version }}-macos-arm64.zip
+```
+
+```sh-vue [Linux x64]
 sha256sum reelium-cli-{{ cli.version }}-linux-x64.zip
+```
+
+```sh-vue [Linux ARM64]
+sha256sum reelium-cli-{{ cli.version }}-linux-arm64.zip
 ```
 
 :::
@@ -42,13 +50,13 @@ sha256sum reelium-cli-{{ cli.version }}-linux-x64.zip
 reelium-cli.exe version
 ```
 
-```sh [Linux]
+```sh [macOS·Linux]
 ./reelium-cli version
 ```
 
 :::
 
-코드 서명이 없어 운영체제가 경고할 수 있습니다. 받은 곳과 SHA-256을 먼저 확인하세요. 보안 기능은 끄지 마세요. Linux에서 실행 권한이 없다고 나오면 `chmod +x reelium-cli`를 실행합니다.
+코드 서명이 없어 운영체제가 경고할 수 있습니다. 받은 곳과 SHA-256을 먼저 확인하세요. 보안 기능은 끄지 마세요. macOS가 실행을 막으면 **시스템 설정 → 개인정보 보호 및 보안**에서 이 파일만 허용합니다. macOS·Linux에서 실행 권한이 없다고 나오면 `chmod +x reelium-cli`를 실행합니다.
 
 아래 예시는 `reelium-cli`로 적었습니다. 실제로는 위처럼 경로를 붙여 실행하세요. 경로에 빈칸이 있으면 따옴표로 감쌉니다.
 

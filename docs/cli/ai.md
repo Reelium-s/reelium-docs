@@ -65,7 +65,7 @@ cli-task/
 ```text
 Reelium CLI로 Reelium 백업의 복사본을 다루는 작업을 맡긴다.
 
-- 환경: [Windows PowerShell 또는 Linux]
+- 환경: [Windows PowerShell, macOS, Linux 중 하나]
 - CLI 폴더: [cli-task/tool 의 절대 경로]
 - 백업 복사본: [cli-task/input/copy.zip 의 절대 경로]
 - 작업 폴더: [cli-task 의 절대 경로]
