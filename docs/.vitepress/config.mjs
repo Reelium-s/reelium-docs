@@ -23,6 +23,13 @@ const sidebar = [
     { text: '보호 모드', link: '/guide/privacy' },
     { text: 'NFO와 명령줄 도구', link: '/guide/nfo-cli' }
   ] },
+  { text: 'Reelium CLI (선택 도구)', items: [
+    { text: 'CLI 소개', link: '/cli/' },
+    { text: 'CLI 사용자 가이드', link: '/cli/guide' },
+    { text: 'AI 전달 가이드', link: '/cli/ai' },
+    { text: '명령과 JSON', link: '/cli/commands' },
+    { text: '버전과 호환성', link: '/cli/compatibility' }
+  ] },
   { text: '시스템과 데이터', items: [
     { text: '데이터 구성과 원본 보호', link: '/data/' },
     { text: '백업과 복원', link: '/data/backup' },
@@ -44,6 +51,7 @@ const sidebar = [
 export default defineConfig({
   base,
   lang: 'ko-KR',
+  srcExclude: ['cli/parts/**'],
   title: 'Reelium',
   description: '내 PC의 영상을 정리해 두고 찾아서 바로 재생하는 개인 영상 라이브러리. Windows, macOS, Linux, Docker',
   head: [
@@ -55,7 +63,7 @@ export default defineConfig({
     logo: '/brand/reelium-symbol.svg',
     nav: [
       { text: '시작하기', link: '/start/', activeMatch: '^/start/' },
-      { text: '사용자 가이드', link: '/guide/library', activeMatch: '^/guide/' },
+      { text: '사용자 가이드', link: '/guide/library', activeMatch: '^/(guide|cli)/' },
       { text: '데이터 관리', link: '/data/', activeMatch: '^/data/' },
       { text: 'FAQ', link: '/support/faq', activeMatch: '^/support/' },
       { text: '다운로드', link: '/download' }

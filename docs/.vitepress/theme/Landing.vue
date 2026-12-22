@@ -1,6 +1,9 @@
 <script setup>
 import { withBase } from 'vitepress';
 import { release } from '../release.mjs';
+import { cli } from '../cli.mjs';
+import demo from '../cli-demo.json';
+import Terminal from './Terminal.vue';
 const to = (p) => withBase(p);
 const features = [
   { title: '작품·배우 탐색', link: '/guide/browse', text: '품번이 떠오르지 않아도 배우, 장르, 태그, 평점, 즐겨찾기로 다시 찾습니다.' },
@@ -23,6 +26,20 @@ const needs = [
   ['초기 여유 공간', '1GB', '10GB 이상'],
   ['데이터 저장 장치', 'HDD', 'SSD'],
   ['전용 GPU', '필요 없음', '필요 없음']
+];
+const cliPoints = [
+  ['오프라인 실행', '설치와 서버가 필요 없고 네트워크를 쓰지 않습니다.'],
+  ['원본 보호', '원본 백업, 실행 중인 Reelium, 영상 파일은 바꾸지 않습니다.'],
+  ['일괄 편집', '작품·배우 정보, 번역, 이미지, 태그를 파일 하나로 고칩니다.'],
+  ['미리 보기와 검증', '적용하기 전에 결과를 확인하고, 만든 백업을 다시 검사합니다.'],
+  ['JSON 자동화', '모든 결과가 JSON이라 스크립트와 AI 에이전트가 읽기 쉽습니다.']
+];
+const cliFlow = [
+  ['백업 복사', 'Reelium에서 만든 백업 ZIP을 복사합니다.'],
+  ['조회와 편집', '따로 푼 작업 공간에서 찾고 고칩니다.'],
+  ['미리 보기와 적용', '결과를 확인한 뒤 적용합니다.'],
+  ['새 백업', '새 ZIP을 만들고 검사합니다.'],
+  ['직접 복원', '반영할지 정하고 Reelium에서 복원합니다.']
 ];
 </script>
 
@@ -104,6 +121,32 @@ const needs = [
       <p class="more"><a :href="to('/data/')">데이터 구성과 원본 보호</a></p>
     </section>
 
+    <section class="cli" aria-labelledby="cli">
+      <h2 id="cli">라이브러리 관리, 그 이상의 자동화</h2>
+      <p class="intro"><strong>Reelium CLI</strong>는 백업 데이터를 명령줄에서 분석하고 편집하는 선택 도구입니다. 반복되는 작품 정보 정리와 일괄 편집에 쓰고, AI 에이전트에게 맡길 수도 있습니다. <span>{{ cli.published ? '공개 프리뷰' : '공개 준비 중' }} · {{ cli.version }}</span></p>
+      <div class="cli-main">
+        <figure>
+          <Terminal :command="demo.command" :output="demo.output" />
+          <figcaption>빠진 제목 번역 5건을 적용하기 전에 확인한 실제 출력입니다. 작품은 설명용 예시입니다.</figcaption>
+        </figure>
+        <dl class="points">
+          <div v-for="[name, text] in cliPoints" :key="name"><dt>{{ name }}</dt><dd>{{ text }}</dd></div>
+        </dl>
+      </div>
+      <ol class="flow">
+        <li v-for="[name, text] in cliFlow" :key="name"><h3>{{ name }}</h3><p>{{ text }}</p></li>
+      </ol>
+      <p class="note">복원은 합치기가 아니라 교체입니다. 백업한 뒤 Reelium에서 바꾼 내용은 복원하면 사라질 수 있습니다.</p>
+      <div class="ask">
+        <blockquote>한국어 제목 번역이 빠진 작품을 찾아줘. 내가 직접 고친 번역은 건드리지 말고, 적용하기 전에 검토할 수 있게 해줘.</blockquote>
+        <div>
+          <h3>AI 에이전트에게 맡긴다면</h3>
+          <p>Claude Code, Codex 같은 외부 에이전트가 이 요청을 명령으로 옮깁니다. 범위와 적용은 사용자가 정하고, CLI는 잠금과 사용자값을 지킵니다. CLI에 AI가 들어 있지는 않습니다.</p>
+        </div>
+      </div>
+      <p class="more"><a :href="to('/cli/guide')">CLI 사용자 가이드</a> · <a :href="to('/cli/ai')">AI 전달 가이드</a> · <a :href="to('/download#cli')">CLI 다운로드{{ cli.published ? '' : ' 상태' }}</a></p>
+    </section>
+
     <section aria-labelledby="now">
       <h2 id="now">지금 상태</h2>
       <table class="now">
@@ -163,10 +206,31 @@ p, dd, td, th { line-height: 1.7; }
 .needs thead th { font-size: 14px; color: var(--vp-c-text-2); }
 .note { max-width: 720px; margin: 16px auto 0; font-size: 14px; color: var(--vp-c-text-2); }
 .note a { color: var(--vp-c-brand-1); font-weight: 600; }
+.cli .intro { max-width: 640px; margin: -16px auto 32px; text-align: center; color: var(--vp-c-text-2); }
+.intro strong { color: var(--vp-c-text-1); }
+.intro span { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--vp-c-brand-1); }
+.cli-main { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px 44px; align-items: center; }
+.cli figure { margin: 0; min-width: 0; }
+.cli figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--vp-c-text-2); }
+.points div + div { margin-top: 16px; }
+.points dt { font-weight: 700; }
+.points dd { margin: 2px 0 0; color: var(--vp-c-text-2); }
+.flow { list-style: none; counter-reset: flow; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 44px 0 0; padding: 0; }
+.flow li { position: relative; counter-increment: flow; border-top: 2px solid var(--vp-c-brand-soft); padding-top: 14px; }
+.flow li:not(:last-child)::after { content: '→'; position: absolute; top: -13px; right: -19px; line-height: 24px; color: var(--vp-c-brand-1); }
+.flow h3 { font-size: 16px; }
+.flow h3::before { content: counter(flow) '. '; color: var(--vp-c-brand-1); }
+.flow p { margin: 0; font-size: 15px; color: var(--vp-c-text-2); }
+.cli .note { text-align: center; }
+.ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 44px; align-items: center; margin-top: 40px; }
+.ask blockquote { margin: 0; padding: 18px 22px; border-radius: 10px; background: var(--vp-c-brand-soft); line-height: 1.7; }
+.ask p { margin: 0; color: var(--vp-c-text-2); }
 @media (max-width: 860px) {
   section { padding-top: 52px; }
   h2 { margin-bottom: 24px; }
-  .steps, .features, .trust, .pair { grid-template-columns: 1fr; gap: 18px; }
+  .steps, .features, .trust, .pair, .cli-main, .ask { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 32px; }
+  .flow li:not(:last-child)::after { content: none; }
 }
 @media (max-width: 480px) {
   .landing { padding-inline: 16px; }

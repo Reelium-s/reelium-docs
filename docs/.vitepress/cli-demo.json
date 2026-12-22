@@ -1,0 +1,4 @@
+{
+  "command": "reelium-cli translations update --workspace work1 --input titles.json --dry-run",
+  "output": "{\n  \"schema_version\": 1,\n  \"command\": \"translations update\",\n  \"ok\": true,\n  \"result\": {\n    \"dry_run\": true,\n    \"applied\": false,\n    \"revision\": 0,\n    \"rejected_by\": {},\n    \"attention\": [],\n    \"counts\": {\n      \"requested\": 5,\n      \"add\": 5,\n      \"replace\": 0,\n      \"unchanged\": 0,\n      \"rejected\": 0,\n      \"warnings\": 0\n    }\n  }\n}"
+}

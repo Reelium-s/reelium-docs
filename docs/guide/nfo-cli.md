@@ -13,4 +13,4 @@
 일상적인 사용에는 필요하지 않습니다.
 
 - 프로그램(`reelium.exe`, macOS·Linux는 `reelium`)에는 백업 복원([백업과 복원](../data/backup.md#restore-command))과 비밀번호 재설정([FAQ](../support/faq.md#password-reset)) 명령이 있습니다.
-- 별도 도구인 **Reelium CLI**는 백업 ZIP을 검사하고, 번역·배우 정보를 고친 새 백업을 만드는 선택 도구입니다. 프로그램 압축 파일에 들어 있지 않으며 아직 공개하지 않았습니다.
+- 별도 도구인 [Reelium CLI](../cli/index.md)는 백업 ZIP을 검사하고, 작품·배우 정보와 번역을 고친 새 백업을 만드는 선택 도구입니다. 프로그램 압축 파일에 들어 있지 않습니다. 공개 상태도 그 문서에 있습니다.

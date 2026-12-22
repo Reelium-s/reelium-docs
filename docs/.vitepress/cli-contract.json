@@ -1,0 +1,14 @@
+{
+  "version": "0.7.5-rc.1",
+  "backup_formats": [
+    4,
+    5
+  ],
+  "database_schemas": [
+    {
+      "upstream": 30,
+      "reelium": 30
+    }
+  ],
+  "commands": 45
+}

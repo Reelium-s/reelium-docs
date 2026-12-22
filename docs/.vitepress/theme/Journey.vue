@@ -128,7 +128,7 @@ const testShare = Math.round((j.tests.lines / (written + j.tests.lines)) * 100);
       <dl class="around">
         <div><dt>웹 화면</dt><dd>PC와 휴대폰의 브라우저에서 같은 라이브러리를 봅니다.</dd></div>
         <div><dt>사용자 가이드</dt><dd>설치부터 백업까지 이 사이트에서 안내합니다.</dd></div>
-        <div><dt>명령줄 도구(CLI)</dt><dd>백업 파일을 다루는 별도 선택 도구입니다. <a :href="to('/guide/nfo-cli')">쓰임과 공개 상태</a></dd></div>
+        <div><dt>명령줄 도구(CLI)</dt><dd>백업 파일을 다루는 별도 선택 도구입니다. <a :href="to('/cli/')">쓰임과 공개 상태</a></dd></div>
       </dl>
       <div class="end">
         <p>지금 받을 수 있는 버전은 {{ release.version }}입니다. 정식 버전이 아닌 공개 프리뷰입니다.</p>

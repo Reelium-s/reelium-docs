@@ -47,4 +47,10 @@ body { word-break: keep-all; overflow-wrap: anywhere; font-variant-ligatures: no
 /* the download page: no side columns, room for the cards, text at a readable width */
 .Layout.download-page .VPDoc:not(.has-sidebar) .container, .Layout.download-page .VPDoc:not(.has-sidebar) .container .content, .Layout.download-page .VPDoc:not(.has-sidebar) .container .content-container { max-width: 1040px; }
 .Layout.download-page .VPDoc:not(.has-sidebar) .container .content { padding-inline: 0; }
-.download-page .vp-doc > div > :not(.downloads) { max-width: 720px; }
+.download-page .vp-doc > div > :not(.downloads, .cli-download) { max-width: 720px; }
+
+/* CLI pages: a command wraps between its words, so that --dry-run is never out of sight or cut in two */
+.cli-page .vp-doc :is(td, td code) { overflow-wrap: break-word; }
+.cli-page .vp-doc td code { display: inline-block; }
+.cli-page .vp-doc :is(.language-sh, .language-powershell, .language-text) code { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cli-page .vp-doc .language-sh .line > span { display: inline-block; }

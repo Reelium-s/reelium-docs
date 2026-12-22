@@ -15,6 +15,8 @@ pageClass: download-page
 
 </Downloads>
 
+<CliDownload />
+
 ## 받은 파일 확인 {#verify}
 
 파일이 있는 폴더에서 실행하고, 나온 값이 위 카드의 **파일 이름과 SHA-256**에 있는 값과 같은지 봅니다. 대문자와 소문자는 구분하지 않습니다. **다르면 실행하지 마세요.**
@@ -46,6 +48,7 @@ Safari가 압축을 한 번 풀어 저장한 것이라 SHA-256을 비교할 수 
 | 처음 설치 | [빠른 시작](start/index.md), [다운로드와 설치](start/install.md) |
 | 서버나 Docker에서 실행 | [서버로 쓰기: 헤드리스와 Docker](start/docker.md) |
 | 쓰던 설치를 업데이트 | 새로 설치하지 말고 [업데이트](data/update.md) 순서를 따릅니다 |
+| 백업을 명령줄에서 편집 | [Reelium CLI](cli/index.md) |
 | 다른 컴퓨터나 운영체제로 이전 | [다른 컴퓨터로 옮기기](data/move.md) |
 
 ## 지원 환경

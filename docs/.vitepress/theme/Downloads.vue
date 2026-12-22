@@ -1,30 +1,13 @@
 <script setup>
-import { ref } from 'vue';
 import { withBase } from 'vitepress';
 import { release } from '../release.mjs';
+import { useCopy } from './copy.mjs';
 
 const old = release.previous;
 const size = (n) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KiB` : `${(n / 1048576).toFixed(1)} MiB`);
 const format = (name) => (name.endsWith('.tar.gz') ? 'TAR.GZ' : name.split('.').pop().toUpperCase());
 
-const said = ref('');
-const done = ref('');
-let timer;
-async function copy(text, what, event) {
-  const shown = event.currentTarget.parentElement.querySelector('code');
-  clearTimeout(timer);
-  try {
-    await navigator.clipboard.writeText(text);
-    done.value = text;
-    said.value = `${what} 복사했습니다`;
-  } catch {
-    // the browser refused: leave the text selected so that it can be copied by hand
-    getSelection().selectAllChildren(shown);
-    done.value = '';
-    said.value = '복사하지 못해 글자를 선택해 두었습니다. 직접 복사하세요';
-  }
-  timer = setTimeout(() => { done.value = ''; said.value = ''; }, 4000);
-}
+const { said, done, copy } = useCopy();
 </script>
 
 <template>
