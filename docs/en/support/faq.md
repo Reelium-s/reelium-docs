@@ -11,7 +11,7 @@ For version 0.30.2-rc.1 · Windows, macOS, Linux, Docker
 ## Starting and first setup
 
 ### The interface is in Korean.
-A new installation opens in Korean. Choose **English** in the language list (**언어**) at the top right of the sign-in and setup pages. When you are signed in, it is in Settings → View and language. The choice is kept separately in each browser.
+Reelium follows the language of your browser until you choose one. A language chosen earlier stays. Choose **English** in the language list (**언어**) at the top right of the sign-in and setup pages. When you are signed in, it is in Settings → View and language. The choice is kept separately in each browser.
 
 ### It does not start, or the window closes at once.
 Look for the reason in the window. The same text is in `reelium-start-error.log` in the installation folder or in `userdata/data/logs`. Do not run it from inside the ZIP; unpack it into a new folder first.

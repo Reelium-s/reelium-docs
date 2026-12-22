@@ -1,12 +1,12 @@
 ---
-description: The first run of Reelium. Switch the interface to English, enter the setup code, create the account and use the setup guide.
+description: The first run of Reelium. Choose the language, enter the setup code, create the account and use the setup guide.
 ---
 
 # First run and setup
 
-## Switch to English {#language}
+## Language {#language}
 
-A new installation opens in Korean. Choose **English** in the language list (**언어**) at the top right. The choice is kept in that browser. After signing in you can change it in **Settings → View and language**.
+Reelium opens in the language of your browser, or in English if it does not have that language. You can choose another one at the top right. The choice is kept in that browser. After signing in you can change it in **Settings → View and language**.
 
 ## Setup
 
@@ -27,6 +27,7 @@ If you forget the password, you can [set a new one on this PC](../support/faq.md
 
 After a new installation and account, the welcome screen opens. **Start the setup** takes you through Library → Scan → Providers → Collect → Player. Translation and mobile or remote access appear only if you pick them under Advanced (optional).
 
+- In the Providers step you can choose the **Metadata language**, the language that information about your works is shown in. The guide suggests the language of the interface and changes nothing until you press **Save and continue**.
 - You can skip every step. After **Do it later** the guide does not open by itself again.
 - What you set in the guide is the same as in the normal screens.
 - Open it any time with **Open the guide again** in **Settings → System**. Opening it does not change any setting.

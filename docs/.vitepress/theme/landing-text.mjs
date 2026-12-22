@@ -199,7 +199,7 @@ export const en = {
   version: ['Version', '(public preview, not a final release)'],
   state: [
     ['Systems', 'Windows 11 x64 (primary); macOS ARM64, Linux x64/ARM64, Docker amd64/arm64 (preview)'],
-    ['Interface', 'English and Korean. A new installation opens in Korean; choose English at the top right.'],
+    ['Interface', 'English and Korean. It follows the language of your browser.'],
     ['Where to get it', 'From GitHub Releases.'],
     ['Code signing', 'None. Windows and macOS may show a warning.']
   ],

@@ -8,7 +8,7 @@ Reelium can translate titles, descriptions and performer details with an [Ollama
 
 1. Install Ollama and download a model to translate with.
 2. In **Settings → Translation**, choose the model and turn on **Use translation** (off by default).
-3. Set **Metadata language** to the language you want. **It is Korean at first, even when the interface is in English.**
+3. Set **Metadata language** to the language you want. **It is Korean unless you saved another one in the setup guide.**
 4. Translate a single work, or many at once as a job.
 
 <Shot name="set-translation" alt="The settings for translation" />

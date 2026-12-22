@@ -19,7 +19,7 @@ It is not a final release. macOS, Linux and Docker have been tested less than Wi
 1. **Get the file for your computer and check its SHA-256.** → [Download](../download.md)
 2. **Unpack it into a new folder.** For example `D:\Reelium` or `~/Reelium`
 3. **Run `reelium.exe`** (`reelium` on macOS and Linux). A console window appears and your browser opens. → [Download and install](install.md)
-4. **Switch the language to English** at the top right. A new installation opens in Korean.
+4. **Check the language.** The page follows your browser; you can change it at the top right.
 5. **Choose "Start anew" in the setup.** → [First run and setup](setup.md)
 6. **Create the account.**
 7. **Click "Start the setup" on the welcome screen.**

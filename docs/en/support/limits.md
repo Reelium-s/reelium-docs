@@ -18,7 +18,7 @@ description: Systems Reelium supports, what has and has not been tested, system 
 - **Not available:** Intel Macs, Windows 10, Windows on ARM64 or 32-bit, Windows Server, NAS packages, apps for phones, tablets or TVs.
 - **Linux:** glibc 2.35 or later is required. It does not run on distributions without glibc, such as Alpine.
 - **Screen:** a web browser. Phones and tablets connect with their browser (optional).
-- **Interface languages:** English and Korean. A new installation opens in Korean whatever the language of your browser; [switch it](../start/setup.md#language) at the top right.
+- **Interface languages:** English and Korean. The interface follows your browser and uses English for other languages; you can [change it](../start/setup.md#language).
 
 ## System requirements {#requirements}
 
