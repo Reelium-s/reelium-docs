@@ -20,7 +20,10 @@ const days = j.days.map(([code, records], i) => {
 });
 let next = 1;
 const phases = j.phases.map((p, i) => { const start = next; next += p.days; return { ...p, no: i + 1, start }; });
-const share = (v) => `${(v / (j.code.upstream + j.code.app + j.code.cli)) * 100}%`;
+const written = j.code.app + j.code.cli;
+const widest = Math.max(j.code.upstream, written, j.tests.lines);
+const width = (v) => ({ width: `${(v / widest) * 100}%` });
+const testShare = Math.round((j.tests.lines / (written + j.tests.lines)) * 100);
 </script>
 
 <template>
@@ -41,20 +44,20 @@ const share = (v) => `${(v / (j.code.upstream + j.code.app + j.code.cli)) * 100}
       <dl class="numbers">
         <div class="major"><dt>자체 개발 커밋</dt><dd class="figure">{{ n(j.commits.own) }}</dd><dd>기반 오픈 소스의 커밋을 뺀 수입니다.</dd></div>
         <div class="major"><dt>설계·개발 결정 기록</dt><dd class="figure">{{ n(j.decisions.total) }}</dd><dd>무엇을 왜 그렇게 만들었는지 번호를 붙여 남겼습니다.</dd></div>
-        <div><dt>개발 과제</dt><dd class="figure">{{ n(j.issues.total) }}</dd><dd>그중 {{ n(j.issues.closed) }}건을 마쳤습니다.</dd></div>
-        <div><dt>새로 쓴 프로그램 코드</dt><dd class="figure">{{ tenThousand(j.code.app + j.code.cli) }}<small>만 줄</small></dd><dd>시험 코드와 문서는 뺐습니다.</dd></div>
+        <div><dt>개발 과제</dt><dd class="figure">{{ n(j.issues.total) }}</dd><dd>{{ n(j.issues.done) }}건을 완료했고, {{ n(j.issues.dropped) }}건은 진행하지 않기로 했습니다.</dd></div>
+        <div><dt>새로 쓴 프로그램 코드</dt><dd class="figure">{{ tenThousand(written) }}<small>만 줄</small></dd><dd>시험 코드와 문서는 뺐습니다.</dd></div>
         <div><dt>새로 만든 시험 파일</dt><dd class="figure">{{ n(j.tests.files) }}</dd><dd>시험 코드는 {{ tenThousand(j.tests.lines) }}만 줄입니다.</dd></div>
       </dl>
     </section>
 
     <section aria-labelledby="activity">
-      <h2 id="activity">첫 커밋부터 하루도 쉬지 않고</h2>
-      <p class="intro">커밋이 있는 날은 {{ active.length }}일입니다. 코드를 바꾼 커밋보다 설계와 검증을 기록한 커밋이 더 많습니다.</p>
+      <h2 id="activity">{{ active.length }}일간 이어진 개발과 개선</h2>
+      <p class="intro">날짜별 자체 커밋입니다. 코드를 바꾼 커밋보다 설계와 검증을 기록한 커밋이 더 많습니다.</p>
       <ul class="legend">
         <li class="code">프로그램과 시험 <b>{{ n(j.commits.code) }}</b></li>
         <li class="records">설계·문서·검증 기록 <b>{{ n(j.commits.records) }}</b></li>
       </ul>
-      <div class="chart" role="img" :aria-label="`${long(j.from)}부터 ${long(j.asOf)}까지 날짜별 자체 커밋 막대그래프. 하루 중앙값 ${middle}건, 가장 많은 날 ${top}건.`" :style="{ '--n': days.length }">
+      <div class="chart" role="img" :aria-label="`${long(j.from)}부터 ${long(j.asOf)}까지 날짜별 자체 커밋 막대그래프. 하루 중앙값 ${middle}건, 가장 많은 날 ${top}건.`" :class="{ dense: days.length > 31 }" :style="{ '--n': days.length }">
         <div v-for="d in days" :key="d.label" class="day">
           <span class="count">{{ d.total || '' }}</span>
           <i v-if="d.records" class="records" :style="{ height: `${(d.records / top) * 100}%` }" />
@@ -84,15 +87,14 @@ const share = (v) => `${(v / (j.code.upstream + j.code.app + j.code.cli)) * 100}
         <div>
           <h3>좋은 기반 위에 쌓았습니다</h3>
           <p>Reelium은 오픈 소스 <a href="https://github.com/javinizer/javinizer-go" target="_blank" rel="noreferrer">javinizer-go</a>를 바탕으로 합니다. 라이브러리, 화면, 백업, 재생을 새로 만들었고, 기반 프로젝트의 새 버전도 세 차례 받아들였습니다.</p>
+          <p>새로 쓴 코드의 {{ testShare }}%는 제품이 제대로 동작하는지 확인하는 시험 코드입니다.</p>
         </div>
         <figure>
-          <div class="stack" role="img" :aria-label="`프로그램 코드 줄 수: 기반 오픈 소스 ${n(j.code.upstream)}, Reelium ${n(j.code.app)}, CLI ${n(j.code.cli)}`">
-            <i class="base" :style="{ width: share(j.code.upstream) }" /><i class="app" :style="{ width: share(j.code.app) }" /><i class="cli" :style="{ width: share(j.code.cli) }" />
-          </div>
-          <ul class="parts">
-            <li class="base">기반 오픈 소스 <b>{{ tenThousand(j.code.upstream) }}만 줄</b></li>
-            <li class="app">Reelium <b>{{ tenThousand(j.code.app) }}만 줄</b></li>
-            <li class="cli">CLI <b>{{ tenThousand(j.code.cli) }}만 줄</b></li>
+          <ul class="scale">
+            <li><p>기반 오픈 소스 프로그램 <b>{{ n(j.code.upstream) }}줄</b></p><i class="base" :style="width(j.code.upstream)" /></li>
+            <li><p>새로 쓴 프로그램 <b>{{ n(written) }}줄</b></p><div><i class="app" :style="width(j.code.app)" /><i class="cli" :style="width(j.code.cli)" /></div>
+              <p class="split"><span class="app">Reelium {{ n(j.code.app) }}</span><span class="cli">CLI {{ n(j.code.cli) }}</span></p></li>
+            <li><p>새로 쓴 시험 코드 <b>{{ n(j.tests.lines) }}줄</b></p><i class="test" :style="width(j.tests.lines)" /></li>
           </ul>
         </figure>
       </div>
@@ -126,7 +128,7 @@ const share = (v) => `${(v / (j.code.upstream + j.code.app + j.code.cli)) * 100}
       <dl class="around">
         <div><dt>웹 화면</dt><dd>PC와 휴대폰의 브라우저에서 같은 라이브러리를 봅니다.</dd></div>
         <div><dt>사용자 가이드</dt><dd>설치부터 백업까지 이 사이트에서 안내합니다.</dd></div>
-        <div><dt>명령줄 도구(CLI)</dt><dd>백업 파일을 다루는 별도 도구입니다. 아직 공개하지 않았습니다.</dd></div>
+        <div><dt>명령줄 도구(CLI)</dt><dd>백업 파일을 다루는 별도 선택 도구입니다. <a :href="to('/guide/nfo-cli')">쓰임과 공개 상태</a></dd></div>
       </dl>
       <div class="end">
         <p>지금 받을 수 있는 버전은 {{ release.version }}입니다. 정식 버전이 아닌 공개 프리뷰입니다.</p>
@@ -150,14 +152,14 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 dl, dd, figure { margin: 0; }
 .intro, .work p, .phases p, .numbers dd, .around dd, .platforms p { color: var(--vp-c-text-2); }
 
-.hero { padding-top: 64px; text-align: center; }
+.hero { padding-top: 44px; text-align: center; }
 .eyebrow { font-size: 15px; font-weight: 600; color: var(--vp-c-brand-1); }
 h1 { margin-top: 6px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; }
-.days { display: flex; justify-content: center; align-items: baseline; margin: 12px 0 0; line-height: 1; color: var(--vp-c-text-1); }
-.days strong { font-size: clamp(168px, 30vw, 340px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+.days { display: flex; justify-content: center; align-items: baseline; margin: 4px 0 0; line-height: 1; color: var(--vp-c-text-1); }
+.days strong { font-size: clamp(148px, 24vw, 264px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; font-variant-numeric: tabular-nums; }
 .days span { margin-left: 0.25em; font-size: clamp(32px, 5vw, 60px); font-weight: 700; }
-.lead { margin-top: 20px; font-size: clamp(18px, 2.4vw, 24px); font-weight: 600; line-height: 1.55; color: var(--vp-c-text-1); }
-.ends { display: flex; justify-content: space-between; margin-top: 52px; padding-top: 16px; position: relative; border-top: 2px solid var(--code); text-align: left; }
+.lead { margin-top: 12px; font-size: clamp(18px, 2.4vw, 24px); font-weight: 600; line-height: 1.55; color: var(--vp-c-text-1); }
+.ends { display: flex; justify-content: space-between; margin-top: 36px; padding-top: 16px; position: relative; border-top: 2px solid var(--code); text-align: left; }
 .ends::before, .ends::after { content: ''; position: absolute; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--code); }
 .ends::before { left: 0; } .ends::after { right: 0; }
 .ends div:last-child { text-align: right; }
@@ -174,11 +176,11 @@ h1 { margin-top: 6px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; }
 .figure small { margin-left: 4px; font-size: 0.45em; font-weight: 700; letter-spacing: -0.02em; }
 
 .intro { margin-top: 10px; }
-.legend, .parts { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; color: var(--vp-c-text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; color: var(--vp-c-text-2); }
 .legend { margin-top: 20px; }
-.legend li::before, .parts li::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; background: var(--c); }
-.legend b, .parts b { margin-left: 2px; color: var(--vp-c-text-1); }
-.legend .code, .parts .app { --c: var(--code); } .legend .records { --c: var(--records); } .parts .base { --c: var(--base); } .parts .cli { --c: var(--cli); }
+.legend li::before, .split span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; background: var(--c); }
+.legend b, .scale b { margin-left: 2px; color: var(--vp-c-text-1); }
+.legend .code, .split .app { --c: var(--code); } .legend .records { --c: var(--records); } .split .cli { --c: var(--cli); }
 .chart, .band { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: clamp(2px, 0.7vw, 7px); }
 .chart { height: 300px; margin-top: 12px; padding-top: 24px; border-bottom: 1px solid var(--vp-c-divider); }
 .day { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; height: 100%; }
@@ -186,6 +188,7 @@ h1 { margin-top: 6px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; }
 .day .records { background: var(--records); border-radius: 3px 3px 0 0; }
 .day .code { background: var(--code); }
 .count { margin-bottom: 4px; font-size: 12px; line-height: 1.2; text-align: center; color: var(--vp-c-text-2); font-variant-numeric: tabular-nums; }
+.dense .count { display: none; }
 .band { margin-top: 10px; }
 .band li { display: flex; flex-direction: column; align-items: flex-start; border-top: 3px solid var(--code); padding-top: 4px; font-size: 12px; line-height: 1.4; }
 .band b { font-size: 15px; color: var(--vp-c-text-1); }
@@ -202,12 +205,15 @@ h1 { margin-top: 6px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; }
 
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; align-items: center; margin-top: 44px; }
 .work h3 { margin-bottom: 8px; font-size: 20px; }
-.work a, .aside a { font-weight: 600; color: var(--vp-c-brand-1); }
-.work a:hover { text-decoration: underline; }
-.stack { display: flex; gap: 3px; height: 44px; }
-.stack i { border-radius: 4px; }
-.stack .base { background: var(--base); } .stack .app { background: var(--code); } .stack .cli { background: var(--cli); }
-.parts { margin-top: 12px; }
+.work a, .around a { font-weight: 600; color: var(--vp-c-brand-1); }
+.work a:hover, .around a:hover { text-decoration: underline; }
+.work p + p { margin-top: 10px; }
+.scale { display: grid; gap: 16px; font-size: 15px; }
+.scale li > p { margin: 0 0 6px; }
+.scale div { display: flex; gap: 2px; }
+.scale i { display: block; height: 28px; border-radius: 4px; }
+.scale .base { background: var(--base); } .scale i.app, .scale .test { background: var(--code); } .scale i.cli { background: var(--cli); }
+.scale .split { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 6px 0 0; font-size: 14px; }
 .routes { display: grid; gap: 18px; }
 .routes ol { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 15px; font-weight: 600; }
 .routes li:not(:last-child)::after { content: '→'; margin: 0 9px; font-weight: 400; color: var(--vp-c-brand-1); }
@@ -243,14 +249,29 @@ h1 { margin-top: 6px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; }
 }
 @media (max-width: 600px) {
   .journey { padding-inline: 16px; }
-  .hero { padding-top: 40px; }
-  .numbers { gap: 32px 20px; }
+  .hero { padding-top: 24px; }
+  section { padding-top: 52px; }
+  .ends { margin-top: 28px; }
+  .numbers { gap: 20px; margin-top: 20px; }
+  .numbers > div { padding-top: 12px; }
+  .numbers .major .figure { margin-bottom: 8px; }
+  .numbers > div:not(.major) { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+  .numbers > div:not(.major) .figure { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   .numbers > div, .numbers .major { grid-column: 1 / -1; }
   .chart { height: 220px; }
   .band { font-size: 11px; }
   .band span { display: none; }
   .phases li { grid-template-columns: 32px 1fr; }
-  .phases li > div { grid-column: 2; margin-top: 8px; }
+  .phases { margin-top: 18px; }
+  .phases li { padding: 15px 0; }
+  .phases li > div { grid-column: 2; margin-top: 2px; }
+  .phases h3 { margin-bottom: 2px; }
+  .phases li p, .work p { line-height: 1.6; }
+  .work { gap: 14px; margin-top: 30px; }
+  .platforms { gap: 20px; margin-top: 20px; }
+  .around { margin-top: 28px; }
+  .end { margin-top: 40px; }
+  .basis { margin-top: 56px; }
   .when span { display: inline; margin-left: 10px; }
   .no { font-size: 24px; }
   .actions a { flex: 1 1 40%; padding: 0 12px; }

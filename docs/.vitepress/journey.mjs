@@ -1,15 +1,19 @@
 // The figures of the development journey page: a snapshot counted on `asOf`, not live data. To renew
 // it, count again as the page's "집계 기준" says, then change the values here; the layout follows.
+// Renew it at a major milestone (a stable release, a new platform), not at every version: the version a
+// visitor can download comes from release.mjs by itself. Change the date in docs/journey.md with `asOf`.
 // Only finished totals belong in this file: no commit list, issue title or address of a private repository.
 export const journey = {
   from: '2026-11-26',
   asOf: '2026-12-22',
   version: '0.30.2-rc.1',
-  commits: { own: 1019, code: 367, records: 652, upstream: 1628 },
+  commits: { own: 1019, code: 367, records: 652 },
   decisions: { total: 473, app: 383, cli: 90 },
-  issues: { total: 119, closed: 104 },
+  // `done` was closed as completed, `dropped` as not planned; the rest is open
+  issues: { total: 119, done: 98, dropped: 6 },
   tests: { files: 519, lines: 83695 },
-  // lines of program code, without blank lines, comments, tests, documents and data
+  // lines of program code, without blank lines, comments, tests, documents and data; `upstream` is every
+  // file that came from the base project, with the lines Reelium changed in it
   code: { upstream: 219808, app: 90580, cli: 16883 },
   // one entry per day (Korean time) from `from`: commits that change the program or its tests, commits of records only
   days: [
