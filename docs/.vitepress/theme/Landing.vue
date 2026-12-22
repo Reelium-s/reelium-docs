@@ -16,6 +16,14 @@ const platforms = [
   { title: 'Linux', level: '프리뷰', link: '/start/install#linux', text: 'x64와 ARM64, glibc 2.35 이상. 데스크톱에서도, 화면 없는 서버에서도 실행합니다.' },
   { title: 'Docker', level: '프리뷰', link: '/start/docker', text: 'amd64와 arm64 이미지 파일. 영상 폴더는 읽기 전용으로 연결합니다.' }
 ];
+// the same values as docs/support/limits.md, where the search finds them
+const needs = [
+  ['CPU', '64비트 2코어', '64비트 4코어'],
+  ['가용 메모리', '1GB', '2GB 이상'],
+  ['초기 여유 공간', '1GB', '10GB 이상'],
+  ['데이터 저장 장치', 'HDD', 'SSD'],
+  ['전용 GPU', '필요 없음', '필요 없음']
+];
 </script>
 
 <template>
@@ -72,6 +80,17 @@ const platforms = [
           <p>쓰는 PC에서 바로 실행하거나, 화면 없는 Linux 컴퓨터나 Docker에 두고 다른 기기의 브라우저로 봅니다. <a :href="to('/start/docker')">서버로 쓰기</a></p>
         </div>
       </div>
+    </section>
+
+    <section aria-labelledby="needs">
+      <h2 id="needs">시스템 요구 사양</h2>
+      <table class="now needs">
+        <thead><tr><th scope="col">항목</th><th scope="col">최소</th><th scope="col">권장</th></tr></thead>
+        <tbody>
+          <tr v-for="[name, least, better] in needs" :key="name"><th scope="row">{{ name }}</th><td>{{ least }}</td><td>{{ better }}</td></tr>
+        </tbody>
+      </table>
+      <p class="note">운영체제, 브라우저, 원본 영상, 추가 작품 정보와 백업 공간은 따로 필요합니다. 영상 디코딩과 로컬 AI 번역(Ollama)은 각각의 요구 사양을 따릅니다. <a :href="to('/support/limits#requirements')">자세히</a></p>
     </section>
 
     <section aria-labelledby="trust">
@@ -141,6 +160,9 @@ p, dd, td, th { line-height: 1.7; }
 .now { width: 100%; max-width: 720px; margin: 0 auto; border-collapse: collapse; }
 .now th, .now td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--vp-c-divider); }
 .now th { width: 130px; white-space: nowrap; }
+.needs thead th { font-size: 14px; color: var(--vp-c-text-2); }
+.note { max-width: 720px; margin: 16px auto 0; font-size: 14px; color: var(--vp-c-text-2); }
+.note a { color: var(--vp-c-brand-1); font-weight: 600; }
 @media (max-width: 860px) {
   section { padding-top: 52px; }
   h2 { margin-bottom: 24px; }
@@ -151,5 +173,6 @@ p, dd, td, th { line-height: 1.7; }
   .actions a { flex: 1 1 40%; justify-content: center; padding: 0 12px; }
   .now th { width: auto; padding-inline: 4px; }
   .now td { padding-inline: 8px; }
+  .needs thead th + th { padding-inline: 8px; }
 }
 </style>
