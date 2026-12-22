@@ -3,6 +3,7 @@
 import { withBase } from 'vitepress';
 import { journey as j } from '../journey.mjs';
 import { release } from '../release.mjs';
+import { LEVEL } from './lang.mjs';
 const to = (p) => withBase(p);
 const n = (v) => v.toLocaleString('en-US');
 const tenThousand = (v) => (v / 10000).toFixed(1);
@@ -121,7 +122,7 @@ const testShare = Math.round((j.tests.lines / (written + j.tests.lines)) * 100);
       <ul class="platforms">
         <li v-for="p in release.platforms" :key="p.id">
           <h3>{{ p.title }}</h3>
-          <p class="level">{{ p.level }}</p>
+          <p class="level">{{ LEVEL[p.level].ko }}</p>
           <p>{{ p.files.map((f) => f.arch).join(' · ') }}</p>
         </li>
       </ul>

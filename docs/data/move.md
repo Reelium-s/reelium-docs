@@ -1,3 +1,7 @@
+---
+description: 백업 ZIP 하나와 영상 파일로 Windows, macOS, Linux, Docker 사이에서 라이브러리를 옮기는 방법
+---
+
 # 다른 컴퓨터로 옮기기
 
 Windows, macOS, Linux, Docker 어느 쪽에서 어느 쪽으로든 순서는 같습니다. 옮기는 것은 두 가지, **백업 ZIP 하나**와 **영상 파일**입니다.

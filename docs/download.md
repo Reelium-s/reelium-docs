@@ -1,4 +1,5 @@
 ---
+description: Windows, macOS, Linux, Docker용 Reelium 공개 프리뷰와 Reelium CLI 다운로드. 파일 크기와 SHA-256
 sidebar: false
 aside: false
 outline: false

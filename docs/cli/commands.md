@@ -1,4 +1,5 @@
 ---
+description: Reelium CLI의 전체 명령과 옵션, JSON 결과 형식, 종료 코드
 pageClass: cli-page
 ---
 

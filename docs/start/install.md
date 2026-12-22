@@ -1,3 +1,7 @@
+---
+description: Windows 11, macOS(Apple 실리콘), Linux에 Reelium을 설치하는 방법. 압축을 풀어 바로 실행하며 관리자 권한이 필요 없습니다.
+---
+
 # 다운로드와 설치
 
 Reelium은 설치 프로그램이 없습니다. 압축을 푼 폴더가 프로그램 전체입니다. 관리자 권한과 계정 가입이 필요 없습니다. 파일은 [다운로드](../download.md)에서 받고, 실행하기 전에 [SHA-256을 확인](../download.md#verify)하세요.

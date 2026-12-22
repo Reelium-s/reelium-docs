@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue';
+import { useLang } from './lang.mjs';
+
+const { pick } = useLang();
 
 // A real run of the program. `output` is what it printed; `only` names the JSON fields whose lines
 // are shown, and a line ends in "…" where the ones after it are left out.
@@ -13,7 +16,7 @@ const shown = computed(() => {
 </script>
 
 <template>
-  <div class="terminal" role="group" aria-label="실제 실행 결과에서 발췌">
+  <div class="terminal" role="group" :aria-label="pick({ ko: '실제 실행 결과에서 발췌', en: 'Taken from a real run' })">
     <p class="bar" aria-hidden="true"><i /><i /><i /></p>
     <pre tabindex="0"><code><b>&gt; {{ command }}</b>{{ shown }}</code></pre>
   </div>

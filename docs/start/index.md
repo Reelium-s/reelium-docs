@@ -1,3 +1,7 @@
+---
+description: Reelium을 받아 첫 영상을 재생하기까지의 설치 순서. Windows, macOS, Linux
+---
+
 # 빠른 시작
 
 적용 버전 0.30.2-rc.1 · Windows, macOS, Linux

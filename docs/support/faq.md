@@ -1,3 +1,7 @@
+---
+description: Reelium의 실행, 로그인, 스캔, 작품 정보 수집, 재생, 원격 접속, 백업 문제를 푸는 방법
+---
+
 # FAQ와 문제 해결
 
 적용 버전 0.30.2-rc.1 · Windows, macOS, Linux, Docker

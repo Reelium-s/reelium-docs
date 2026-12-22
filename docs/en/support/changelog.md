@@ -1,0 +1,28 @@
+---
+description: Main changes in recent versions of Reelium.
+---
+
+# Changelog
+
+The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
+
+## 0.30.2
+
+- Files for macOS (Apple silicon), Linux (x64, ARM64) and Docker (amd64, arm64) are released together as a public preview. Features and screens on Windows are unchanged.
+- Fixed backups that could not be made on macOS.
+- On macOS and Linux, an installed VLC is suggested first.
+- Checked that one backup ZIP moves a library between Windows, macOS, Linux and Docker.
+- The data structure and backup format are the same as in 0.30.1.
+
+## 0.30.1
+
+- A new installation opens a welcome screen and a setup guide, from adding a folder to playback.
+- If there is not enough space to restore, you are told which disk to free up.
+- The number of files in Libraries updates during a scan.
+- Importing a backup warns in advance about files that are too large and about missing space.
+
+## 0.30.0
+
+- Reelium has its own icon.
+- One backup ZIP is enough to restore.
+- The instructions explain how to check the ZIP (SHA-256) and reset the password.

@@ -1,4 +1,5 @@
 ---
+description: Claude Code, Codex 같은 AI 에이전트에게 Reelium CLI 작업을 맡기는 프롬프트와 승인 전 확인할 것
 pageClass: cli-page
 ---
 

@@ -1,43 +1,60 @@
 <script setup>
-import { withBase } from 'vitepress';
 import { cli } from '../cli.mjs';
 import { useCopy } from './copy.mjs';
+import { useLang } from './lang.mjs';
 
-const { said, done, copy } = useCopy();
+const { en, pick, to } = useLang();
+const t = pick({
+  ko: {
+    copyName: (f) => `${f} 파일 이름 복사`, copyHash: (f) => `${f} SHA-256 복사`, name: '파일 이름을', hash: 'SHA-256을', copy: '복사', copied: '복사됨', sums: '파일 이름과 SHA-256',
+    kind: '선택 도구', preview: '공개 프리뷰', soon: '공개 준비 중', about: '백업 ZIP을 명령줄에서 조회하고 편집하는 별도 도구입니다. Reelium을 쓰는 데는 필요하지 않습니다.',
+    links: ['CLI 소개', '사용자 가이드', 'AI 전달 가이드'], get: 'CLI 다운로드', backups: '다루는 백업',
+    needs: ['데이터베이스 버전(DB Schema)', '백업 형식(Backup Format)', '두 조건을 모두 만족해야 합니다.', `Reelium ${cli.reelium}부터 ${cli.tested}까지의 백업이 여기에 해당합니다.`],
+    compatibility: '버전과 호환성', install: '설치', unpack: '압축을 풀고 바로 실행합니다.', run: '설치와 실행', all: 'CLI 이 버전의 전체 파일', later: '파일, 용량, SHA-256은 공개할 때 여기에 표시합니다.'
+  },
+  en: {
+    copyName: (f) => `Copy the file name ${f}`, copyHash: (f) => `Copy the SHA-256 of ${f}`, name: 'file name', hash: 'SHA-256', copy: 'Copy', copied: 'Copied', sums: 'File name and SHA-256',
+    kind: 'Optional tool', preview: 'Public preview', soon: 'Not released yet', about: 'A separate command line tool that reads and edits backup ZIPs. You do not need it to use Reelium.',
+    links: ['About the CLI', 'User guide', 'Working with an AI agent'], get: 'CLI download', backups: 'Backups',
+    needs: ['Database version (DB schema)', 'backup format', 'Both have to match.', `Backups of Reelium ${cli.reelium} to ${cli.tested} do.`],
+    compatibility: 'Versions and compatibility', install: 'Install', unpack: 'Unpack it and run it.', run: 'Install and run', all: 'All files of this CLI version', later: 'Files, sizes and SHA-256 values will be listed here at the release.'
+  }
+});
+const { said, done, copy } = useCopy(en);
 const size = (n) => `${(n / 1048576).toFixed(1)} MiB`;
 </script>
 
 <template>
   <section class="cli-download" aria-labelledby="cli">
     <div class="about">
-      <p class="kind">선택 도구</p>
+      <p class="kind">{{ t.kind }}</p>
       <h2 id="cli">Reelium CLI</h2>
-      <p class="version"><strong>{{ cli.version }}</strong><span>{{ cli.published ? '공개 프리뷰' : '공개 준비 중' }}</span></p>
-      <p>백업 ZIP을 명령줄에서 조회하고 편집하는 별도 도구입니다. Reelium을 쓰는 데는 필요하지 않습니다.</p>
-      <p class="links"><a :href="withBase('/cli/')">CLI 소개</a><a :href="withBase('/cli/guide')">사용자 가이드</a><a :href="withBase('/cli/ai')">AI 전달 가이드</a></p>
+      <p class="version"><strong>{{ cli.version }}</strong><span>{{ cli.published ? t.preview : t.soon }}</span></p>
+      <p>{{ t.about }}</p>
+      <p class="links"><a v-for="(path, i) in ['/cli/', '/cli/guide', '/cli/ai']" :key="path" :href="to(path)">{{ t.links[i] }}</a></p>
     </div>
 
     <div class="get">
       <div class="files">
         <template v-for="f in cli.files" :key="f.name">
-          <a v-if="cli.published" class="file" :href="cli.base + f.name"><strong>{{ f.os }} {{ f.arch }}<span class="visually-hidden"> CLI 다운로드</span></strong><small>ZIP · {{ size(f.bytes) }}</small></a>
-          <p v-else class="file wait"><strong>{{ f.os }} {{ f.arch }}</strong><small>공개 준비 중</small></p>
+          <a v-if="cli.published" class="file" :href="cli.base + f.name"><strong>{{ f.os }} {{ f.arch }}<span class="visually-hidden"> {{ t.get }}</span></strong><small>ZIP · {{ size(f.bytes) }}</small></a>
+          <p v-else class="file wait"><strong>{{ f.os }} {{ f.arch }}</strong><small>{{ t.soon }}</small></p>
         </template>
       </div>
       <dl>
-        <div><dt>다루는 백업</dt><dd>데이터베이스 버전(DB Schema) <strong>{{ cli.schemas }}</strong>, 백업 형식(Backup Format) <strong>{{ cli.formats }}</strong>. 두 조건을 모두 만족해야 합니다. Reelium {{ cli.reelium }}부터 {{ cli.tested }}까지의 백업이 여기에 해당합니다. <a :href="withBase('/cli/compatibility')">버전과 호환성</a></dd></div>
-        <div><dt>설치</dt><dd>압축을 풀고 바로 실행합니다. <a :href="withBase('/cli/guide#install')">설치와 실행</a></dd></div>
+        <div><dt>{{ t.backups }}</dt><dd>{{ t.needs[0] }} <strong>{{ cli.schemas }}</strong>, {{ t.needs[1] }} <strong>{{ cli.formats }}</strong>. {{ t.needs[2] }} {{ t.needs[3] }} <a :href="to('/cli/compatibility')">{{ t.compatibility }}</a></dd></div>
+        <div><dt>{{ t.install }}</dt><dd>{{ t.unpack }} <a :href="to('/cli/guide#install')">{{ t.run }}</a></dd></div>
       </dl>
       <details v-if="cli.published">
-        <summary><span class="visually-hidden">Reelium CLI </span>파일 이름과 SHA-256</summary>
+        <summary><span class="visually-hidden">Reelium CLI </span>{{ t.sums }}</summary>
         <dl v-for="f in cli.files" :key="f.name" class="hashes">
           <dt>{{ f.os }} {{ f.arch }} · {{ size(f.bytes) }}</dt>
-          <dd><code>{{ f.name }}</code><button type="button" :aria-label="`${f.name} 파일 이름 복사`" @click="copy(f.name, '파일 이름을', $event)">{{ done === f.name ? '복사됨' : '복사' }}</button></dd>
-          <dd><code>{{ f.sha256 }}</code><button type="button" :aria-label="`${f.name} SHA-256 복사`" @click="copy(f.sha256, 'SHA-256을', $event)">{{ done === f.sha256 ? '복사됨' : '복사' }}</button></dd>
+          <dd><code>{{ f.name }}</code><button type="button" :aria-label="t.copyName(f.name)" @click="copy(f.name, t.name, $event)">{{ done === f.name ? t.copied : t.copy }}</button></dd>
+          <dd><code>{{ f.sha256 }}</code><button type="button" :aria-label="t.copyHash(f.name)" @click="copy(f.sha256, t.hash, $event)">{{ done === f.sha256 ? t.copied : t.copy }}</button></dd>
         </dl>
-        <p class="links"><a :href="cli.base + cli.sums">{{ cli.sums }}</a><a :href="cli.page">CLI 이 버전의 전체 파일</a></p>
+        <p class="links"><a :href="cli.base + cli.sums">{{ cli.sums }}</a><a :href="cli.page">{{ t.all }}</a></p>
       </details>
-      <p v-else class="later">파일, 용량, SHA-256은 공개할 때 여기에 표시합니다.</p>
+      <p v-else class="later">{{ t.later }}</p>
     </div>
     <p class="said" role="status">{{ said }}</p>
   </section>

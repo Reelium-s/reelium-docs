@@ -1,4 +1,5 @@
 ---
+description: Reelium CLI가 다루는 백업 형식과 데이터베이스 버전, 실행 환경
 pageClass: cli-page
 ---
 

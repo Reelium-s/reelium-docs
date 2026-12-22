@@ -25,7 +25,7 @@ export const cli = {
   ],
   sums: 'SHA256SUMS.txt',
   // what a backup has to be: from the program itself, and the first Reelium that makes such a one
-  formats: contract.backup_formats.join('·'),
+  formats: contract.backup_formats.join(', '),
   schemas: contract.database_schemas.map((s) => `${s.upstream}/${s.reelium}`).join(', '),
   reelium: '0.29.3',
   // the newest Reelium known to make such backups: check it at each release of Reelium

@@ -1,3 +1,7 @@
+---
+description: 브라우저, PotPlayer, VLC, MPC-BE로 영상을 재생하고 자막을 찾는 방법
+---
+
 # 재생과 자막
 
 ## 재생 방식과 플레이어

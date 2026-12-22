@@ -1,4 +1,5 @@
 ---
+description: Reelium 백업을 명령줄에서 조회하고 작품 정보, 번역, 이미지, 태그를 한꺼번에 고치는 오프라인 선택 도구
 pageClass: cli-page
 ---
 

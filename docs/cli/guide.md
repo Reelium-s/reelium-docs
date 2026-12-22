@@ -1,4 +1,5 @@
 ---
+description: Reelium CLI를 설치하고 백업 사본을 열어 조회, 편집, 검사하고 새 백업을 만드는 방법
 pageClass: cli-page
 ---
 

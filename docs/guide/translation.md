@@ -1,3 +1,7 @@
+---
+description: 내 PC의 Ollama 모델로 제목, 설명, 배우 정보를 번역하는 방법
+---
+
 # 번역 (선택)
 
 내 PC의 [Ollama](https://ollama.com) 모델로 제목·설명·배우 정보를 번역합니다. Ollama와 모델은 Reelium에 들어 있지 않습니다.

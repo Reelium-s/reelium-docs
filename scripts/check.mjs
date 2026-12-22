@@ -57,7 +57,7 @@ for (const f of tracked) scan(fs.readFileSync(f), f.replaceAll('\\', '/'), f);
 const dist = process.argv[2] ?? 'docs/.vitepress/dist';
 const built = walk(dist);
 const names = built.map((f) => path.relative(dist, f).replaceAll('\\', '/'));
-for (const [what, rx] of [['index.html', /^index\.html$/], ['404.html', /^404\.html$/], ['a page script', /^assets\/.+\.js$/], ['a style sheet', /\.css$/], ['the search index', /@localSearchIndex.+\.js$/]]) {
+for (const [what, rx] of [['index.html', /^index\.html$/], ['404.html', /^404\.html$/], ['the English index.html', /^en\/index\.html$/], ['a page script', /^assets\/.+\.js$/], ['a style sheet', /\.css$/], ['the search index', /@localSearchIndex.+\.js$/]]) {
   if (!names.some((n) => rx.test(n))) problems.add(`built site: ${what} is missing`);
 }
 // Script and style bundles hold the generator's own code. They are read for everything that can
@@ -76,6 +76,35 @@ for (const f of built) {
   }
   scan(fs.readFileSync(f), name, name);
 }
+
+// 2b. both languages have every page, English pages are in English, and every page carries what a
+// search engine reads. While seo.mjs keeps indexing off, a page without noindex stops the check.
+const { indexing, site } = await import('../docs/.vitepress/seo.mjs');
+const pages = names.filter((n) => n.endsWith('.html') && n !== '404.html');
+const KOREAN_HERE = { 'en/cli/guide.html': ['예시 이름'], 'en/start/setup.html': ['언어'], 'en/support/faq.html': ['언어'] };
+const taken = new Map();
+for (const n of pages) {
+  const html = fs.readFileSync(path.join(dist, n), 'utf8');
+  const other = n.startsWith('en/') ? n.slice(3) : `en/${n}`;
+  if (!pages.includes(other)) problems.add(`${n}: has no page in the other language`);
+  const one = (rx) => [...html.matchAll(rx)].map((m) => m[1]);
+  const title = one(/<title>([^<]*)<\/title>/g);
+  const about = one(/<meta name="description" content="([^"]*)"/g);
+  const canonical = one(/<link rel="canonical" href="([^"]*)"/g);
+  if (title.length !== 1 || about.length !== 1 || !about[0]) problems.add(`${n}: title or description is missing or double`);
+  for (const [what, v] of [['title', title[0]], ['description', about[0]]]) {
+    if (taken.has(what + v)) problems.add(`${n}: the same ${what} as ${taken.get(what + v)}`);
+    taken.set(what + v, n);
+  }
+  if (canonical.length !== 1 || canonical[0] !== site + n.replace(/(^|\/)index\.html$/, '$1')) problems.add(`${n}: wrong canonical address`);
+  if (!indexing && !/<meta name="robots" content="noindex"/.test(html)) problems.add(`${n}: noindex is missing`);
+  if (n.startsWith('en/')) {
+    let text = html.slice(html.indexOf('<main')).split('</main>')[0].replace(/<[^>]*>/g, ' ');
+    for (const word of KOREAN_HERE[n] ?? []) text = text.replaceAll(word, '');
+    if (/[가-힣]/.test(text)) problems.add(`${n}: Korean text on an English page`);
+  }
+}
+if (!indexing && names.includes('sitemap.xml')) problems.add('built site: a sitemap while indexing is off');
 
 // 3. every commit that would become public: people, messages and every file that ever existed
 const commits = git('rev-list', '--all').split('\n').filter(Boolean);
