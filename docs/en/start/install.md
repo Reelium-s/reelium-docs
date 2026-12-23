@@ -23,7 +23,7 @@ The program has no digital signature. Click **More info → Run anyway** only if
 
 ```sh
 mkdir ~/Reelium
-tar -xzf reelium-portable-0.30.3-rc.1-macos-arm64.tar.gz -C ~/Reelium
+tar -xzf reelium-portable-0.30.4-rc.1-macos-arm64.tar.gz -C ~/Reelium
 ```
 
 2. In Finder, double-click `reelium` in the `Reelium` folder. A Terminal window opens, then your browser. You can also run `cd ~/Reelium && ./reelium` in Terminal.
@@ -40,7 +40,7 @@ You need glibc 2.35 or later; the first line of `ldd --version` shows it. For AR
 
 ```sh
 mkdir ~/Reelium
-tar -xzf reelium-portable-0.30.3-rc.1-linux-x64.tar.gz -C ~/Reelium
+tar -xzf reelium-portable-0.30.4-rc.1-linux-x64.tar.gz -C ~/Reelium
 cd ~/Reelium && ./reelium
 ```
 
