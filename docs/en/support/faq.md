@@ -4,7 +4,7 @@ description: Answers for Reelium problems with starting, signing in, scanning, c
 
 # FAQ and troubleshooting
 
-For version 0.30.4-rc.1 · Windows, macOS, Linux, Docker
+For version 0.30.8-rc.2 · Windows, macOS, Linux, Docker
 
 "Console window" is the black window on Windows. On macOS and Linux look at the Terminal window, with Docker at `docker compose logs`.
 
@@ -75,7 +75,7 @@ docker compose up -d
 3. Enter the new password twice (at least 8 characters; it is not shown). Every browser has to sign in again.
 
 ### I cannot sign in because too many browsers are signed in.
-Up to 16 can be signed in at once. Sign some out in the settings of a device that is signed in. A sign-in expires after 30 days.
+From 0.30.6 on, just sign in. Up to 16 can be signed in at once; when they are full, the browser not used for the longest time is signed out. In 0.30.5 and earlier, sign some out in the settings of a device that is signed in. A sign-in expires after 30 days.
 
 ## Libraries and collecting
 

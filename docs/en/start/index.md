@@ -4,7 +4,7 @@ description: Set up Reelium from download to your first video, step by step, on 
 
 # Quick start
 
-For version 0.30.4-rc.1 · Windows, macOS, Linux
+For version 0.30.8-rc.2 · Windows, macOS, Linux
 
 These are the steps from a new installation to your first video. Follow them from top to bottom. In the setup guide you can also skip steps that are not marked **(optional)**.
 

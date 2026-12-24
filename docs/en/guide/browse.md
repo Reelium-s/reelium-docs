@@ -14,6 +14,8 @@ Click a cover to open its details beside the list, or **Open full detail** to se
 
 <Shot name="work-page" alt="The full page of a work" />
 
+The state of a work, such as playable, offline or missing, is shown as a small icon. Point at it, or tap it on a phone, to read what it means.
+
 ## Performers, genres and tags
 
 - **Performers:** search by name or alias. If one performer appears twice, you can merge the two, and undo the merge.

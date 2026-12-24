@@ -6,6 +6,34 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## 0.30.8
+
+- The states of works, files, libraries, jobs and the play history are small icons instead of badges with words. Point at one, move to it with the keyboard or tap it on a phone to read its name and what it means.
+- Offline, out of reach, missing and not held have different shapes. Numbers, tags and notices you have to read stay as words.
+- The way back (←) in the details beside a list appears only after you moved on to another work or performer there.
+- Known problems: making the cards larger and then smaller again moves the list to the top, and closing the details sometimes returns a list of cards to a slightly different place.
+- The data structure and backup format are the same as in 0.30.4.
+
+## 0.30.7
+
+- More than 200 works or performers on one page appear much sooner, scroll smoothly and take less memory in the browser.
+- In such a long list the browser's own find (Ctrl+F) does not see items far from the window. The search box above the list searches everything.
+- Around ten thousand works with many performers each take several seconds to appear.
+
+## 0.30.6
+
+- You can sign in even when 16 browsers are signed in already. With the right password, the browser not used for the longest time is signed out.
+- The list of sign-ins shows when each was last used.
+- The list of performers opens much faster when there are very many of them.
+- Collecting goes on when you close the window or lose the connection right after starting it.
+
+## 0.30.5
+
+- Showing every work or performer on one page no longer freezes the browser.
+- Collecting from NFO files and pictures with every provider off starts sooner.
+- Replacing a picture asks first, and a cover shown for want of a poster says so.
+- Fixed rare errors when settings are saved at the same time and when the picture viewer is closed.
+
 ## 0.30.4
 
 - "Help and support" in Settings → System opens the support page and copies the version and the database schema to paste into a report. Nothing is sent automatically.
