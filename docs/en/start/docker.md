@@ -34,10 +34,10 @@ Get the files from [Download](../download.md). You need the image (`amd64` or `a
 Check the SHA-256 first. For ARM64, replace `amd64` with `arm64`.
 
 ```sh
-docker load -i reelium-image-0.30.8-rc.2-amd64.tar.gz
+docker load -i reelium-image-0.30.9-rc.1-amd64.tar.gz
 ```
 
-It prints a name such as `Loaded image: reelium:0.30.8-rc.2-amd64`. You need that name in step 3.
+It prints a name such as `Loaded image: reelium:0.30.9-rc.1-amd64`. You need that name in step 3.
 
 ### 2. Create the state folder
 
@@ -55,7 +55,7 @@ cd ~/reelium
 Create a `.env` file beside `compose.yaml`. Use full paths for the folders.
 
 ```ini
-REELIUM_IMAGE=reelium:0.30.8-rc.2-amd64
+REELIUM_IMAGE=reelium:0.30.9-rc.1-amd64
 REELIUM_STATE=/srv/reelium/state
 REELIUM_MEDIA=/srv/videos
 REELIUM_UID=1000

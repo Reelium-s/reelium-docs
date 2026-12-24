@@ -6,6 +6,14 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## 0.30.9
+
+- Changing the card size keeps the work or performer you were looking at in view. The size control no longer closes when the cards are at their largest.
+- Turning a phone sideways and back returns to the same place, also in the lists of genres and tags.
+- Closing the details no longer returns a list of cards to a slightly different place now and then.
+- Good to know: in a list where the whole page scrolls, going up to the toolbar yourself makes that the new place.
+- The data structure and backup format are the same as in 0.30.8.
+
 ## 0.30.8
 
 - The states of works, files, libraries, jobs and the play history are small icons instead of badges with words. Point at one, move to it with the keyboard or tap it on a phone to read its name and what it means.
