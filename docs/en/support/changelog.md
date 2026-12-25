@@ -6,6 +6,16 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## 0.30.10
+
+- NFO files written by another Reelium, Jellyfin, Kodi, Emby or tinyMediaManager are read again. Some were taken for the file of another work.
+- The names of performers in an NFO file keep the order they are written in, and a role is no longer taken for a name. Names already stored do not change by themselves.
+- Images in the `.actors` folder are found when their names have spaces.
+- `<rating>` of an NFO file comes before `<ratings>`. Your own rating does not change.
+- The first performer of an exported NFO file is no longer the last one in Jellyfin and Kodi.
+- The data structure and backup format are the same as in 0.30.9.
+- Good to know: the [NFO guide](../guide/nfo-cli.md) lists the reading order and the limits of each program. See [Update](../data/update.md) before you go back to 0.30.9.
+
 ## 0.30.9
 
 - Changing the card size keeps the work or performer you were looking at in view. The size control no longer closes when the cards are at their largest.

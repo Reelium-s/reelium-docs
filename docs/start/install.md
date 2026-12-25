@@ -23,7 +23,7 @@ Reelium은 설치 프로그램이 없습니다. 압축을 푼 폴더가 프로�
 
 ```sh
 mkdir ~/Reelium
-tar -xzf reelium-portable-0.30.9-rc.1-macos-arm64.tar.gz -C ~/Reelium
+tar -xzf reelium-portable-0.30.10-rc.1-macos-arm64.tar.gz -C ~/Reelium
 ```
 
 2. Finder에서 `Reelium` 폴더의 `reelium`을 더블클릭합니다. 터미널 창이 열리고 이어서 브라우저가 열립니다. 터미널에서 `cd ~/Reelium && ./reelium`으로 실행해도 됩니다.
@@ -40,7 +40,7 @@ glibc 2.35 이상이 필요합니다. `ldd --version`의 첫 줄로 확인합니
 
 ```sh
 mkdir ~/Reelium
-tar -xzf reelium-portable-0.30.9-rc.1-linux-x64.tar.gz -C ~/Reelium
+tar -xzf reelium-portable-0.30.10-rc.1-linux-x64.tar.gz -C ~/Reelium
 cd ~/Reelium && ./reelium
 ```
 

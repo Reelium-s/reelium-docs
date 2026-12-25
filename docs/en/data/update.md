@@ -36,7 +36,9 @@ To go back, change `REELIUM_IMAGE` to the earlier name.
 2. Unpack the archive of the earlier version over the same folder.
 3. Run it and check.
 
-0.30.9, 0.30.8, 0.30.7, 0.30.6, 0.30.5, 0.30.4, 0.30.3, 0.30.2, 0.30.1, 0.30.0 and 0.29.4 share the same data structure and open the same data. If a new version upgraded your data (it asks at the start), the earlier program cannot open it and you have to [restore](backup.md) a backup from before the upgrade. If you are worried, copy the whole installation folder before updating. We do not guarantee compatibility with every earlier version.
+0.30.10, 0.30.9, 0.30.8, 0.30.7, 0.30.6, 0.30.5, 0.30.4, 0.30.3, 0.30.2, 0.30.1, 0.30.0 and 0.29.4 share the same data structure and open the same data. If a new version upgraded your data (it asks at the start), the earlier program cannot open it and you have to [restore](backup.md) a backup from before the upgrade. If you are worried, copy the whole installation folder before updating. We do not guarantee compatibility with every earlier version.
+
+If you go back from 0.30.10 to 0.30.9 or earlier and collect works with NFO files again, an empty alias of a performer may be filled with that performer's own name. Aliases you set yourself do not change. Restoring the backup from before the update also brings the aliases back to what they were.
 
 ## Move the installation folder
 

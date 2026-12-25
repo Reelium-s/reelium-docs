@@ -21,7 +21,7 @@ Jellyfin saves edits to `movie.nfo`. If an older `video name.nfo` is in the same
 :::
 
 - **Rating:** `<rating>` comes first. If it is missing, zero or above 10, `<ratings>` is used. Your own rating does not change.
-- **Performer names** are kept in the order they are written. Roles (`<role>`) are not imported.
+- **Performer names** are kept in the order they are written. Roles (`<role>`) are not imported. Names that 0.30.9 or earlier stored in another order are not corrected by themselves; change them on the page of the performer.
 - **Performer images:** the path in the NFO comes first, then `First_Last.jpg` in the `.actors` folder, then `First Last.jpg` if there is no such file.
 - An NFO whose `<id>` is only a number of an unknown kind is not read, because it may belong to another work.
 
