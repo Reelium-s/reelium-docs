@@ -6,7 +6,7 @@ description: Search and filter your collection in Reelium by code, title, perfor
 
 ## Works
 
-View works as a grid or a list and search by code, title, performer or genre. Filters narrow the list by genre, tag, release year, rating, subtitles and whether you have the file, and you can sort it in several ways.
+View works as a grid or a list and search by code, title, performer or genre. Filters narrow the list by genre, tag, release year, rating, subtitles and whether you have the file, and you can sort it in several ways. You can also find works by [their video](video.md#find-works), such as resolution or length.
 
 <Shot name="works" dark alt="The list of works" />
 

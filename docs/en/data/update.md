@@ -6,6 +6,12 @@ description: Update Reelium without losing data, go back to an earlier version, 
 
 How to replace the version you use with a new one. **Do not install into a new folder and do not delete `userdata`.** There are no automatic updates.
 
+::: warning 0.30.11 changes the data structure
+- It asks once at the first start whether to upgrade your data. Works, performers, images, play history, tags and settings stay as they are, and a place for video information is added.
+- **Make a backup before you update.** 0.30.10 and earlier cannot open upgraded data. Replacing only the program does not take you back; you also have to restore the backup from before the update.
+- If you use the Reelium CLI, switch to 0.7.7 first. 0.7.6 can only show basic information about the new backups. [Versions and compatibility](../cli/compatibility.md#by-version)
+:::
+
 ## Update
 
 1. In **Jobs**, make sure no scan or collection is running.
@@ -28,15 +34,18 @@ How to replace the version you use with a new one. **Do not install into a new f
 4. Change `REELIUM_IMAGE` in `.env` to the new name.
 5. Start it with `docker compose up -d` and check `docker compose logs`. If it says the data has to be upgraded, run the command it shows.
 
-To go back, change `REELIUM_IMAGE` to the earlier name.
+To go back, stop it with `docker compose stop` and change `REELIUM_IMAGE` to the earlier name. If the new version upgraded your data, restore the backup from before the update with `docker compose run --rm reelium backup restore --confirm <backup>` before you start it.
 
 ## Go back to an earlier version
 
 1. Quit Reelium.
 2. Unpack the archive of the earlier version over the same folder.
-3. Run it and check.
+3. If the new version upgraded your data, [restore with a command](backup.md#restore-command) the backup from before the update.
+4. Run it and check. If it asks you to sign in, use the same account.
 
-0.30.10, 0.30.9, 0.30.8, 0.30.7, 0.30.6, 0.30.5, 0.30.4, 0.30.3, 0.30.2, 0.30.1, 0.30.0 and 0.29.4 share the same data structure and open the same data. If a new version upgraded your data (it asks at the start), the earlier program cannot open it and you have to [restore](backup.md) a backup from before the upgrade. If you are worried, copy the whole installation folder before updating. We do not guarantee compatibility with every earlier version.
+**Step 3 is required to go back from 0.30.11 to 0.30.10 or earlier.** What you changed after the update, such as favorites and play history, is not in that backup and is lost.
+
+0.30.10, 0.30.9, 0.30.8, 0.30.7, 0.30.6, 0.30.5, 0.30.4, 0.30.3, 0.30.2, 0.30.1, 0.30.0 and 0.29.4 share the same data structure and open the same data. If a new version such as 0.30.11 upgraded your data (it asks at the start), the earlier program cannot open it and you have to [restore](backup.md) a backup from before the upgrade. If you are worried, copy the whole installation folder before updating. We do not guarantee compatibility with every earlier version.
 
 If you go back from 0.30.10 to 0.30.9 or earlier and collect works with NFO files again, an empty alias of a performer may be filled with that performer's own name. Aliases you set yourself do not change. Restoring the backup from before the update also brings the aliases back to what they were.
 

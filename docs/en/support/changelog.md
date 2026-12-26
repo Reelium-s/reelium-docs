@@ -6,6 +6,16 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## 0.30.11
+
+- Resolution, length, codec and frame rate are read from your video files and shown in the details of a work. No other program is needed, and video files are only read.
+- Versions of the same work can be compared side by side and played from there.
+- Find works by resolution, video length, frame rate, codec and size. Files can be found and sorted by them too.
+- **Jobs → Video analysis** shows the progress and lets you pause and resume. You can also have chosen files analyzed again.
+- **The data structure changes.** Make a backup before you update. To go back to 0.30.10 or earlier you have to restore it. [Update](../data/update.md)
+- The backup format is the same. To edit a backup of 0.30.11 with the CLI you need CLI 0.7.7.
+- Good to know: video analysis has not been tested in an actual NAS environment. The first analysis can take hours if you have many videos. [Video information and versions](../guide/video.md)
+
 ## CLI 0.7.7
 
 - Handles the backups of Reelium 0.30.11 (database version 30/31). Backups of 0.29.3 to 0.30.10 (30/30) work as before.

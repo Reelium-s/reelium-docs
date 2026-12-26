@@ -50,6 +50,7 @@ The same for every supported system.
 These are two different things.
 
 - **Adding videos in a network folder:** not possible on macOS, Linux and Docker. On Windows it may be accepted, but it has not been checked enough on a real NAS. We recommend a disk attached to the computer.
+- **Video analysis:** has not been tested in an actual NAS environment. The support for network folders is the same as before.
 - **Installing Reelium on a NAS:** not checked on a real NAS, and there is no package for one. A NAS that runs Docker is not a supported system either.
 
 ## Known limits
@@ -60,6 +61,8 @@ These are two different things.
 - Keep the data folder on a disk attached to the computer. External disks and exFAT have not been checked enough.
 - After moving to another system, [some files may not be matched because of their names](../data/move.md#unmatched).
 - Videos are not converted.
+- [Video analysis](../guide/video.md) supports MP4, MOV, MKV, WebM and AVI only. Values may be missing for damaged videos and some MKV and AVI files.
+- The details of a work with very many performers, files and pictures may open a little later than in 0.30.10.
 - Providers can fail when a site changes or limits access or regions.
 - Which formats and codecs play in the browser depends on the browser.
 
@@ -72,4 +75,5 @@ These are two different things.
 ## What has not been checked
 
 - "Not checked" in the table above means that we have not tested it, not that it fails.
-- Tests used made-up data. Very large real libraries have not been checked.
+- Tests used made-up data. Very large real libraries have not been checked. 0.30.11 was also tested with 50,000 made-up files.
+- The phone screens of 0.30.11 were checked on one Android phone connected by USB. Wireless access, HTTPS and sound on a phone, and iPhones, have not been checked with this version.

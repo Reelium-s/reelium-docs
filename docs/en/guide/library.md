@@ -19,7 +19,7 @@ The menu on the left leads to Works, Performers, Genres, Tags, Favorites, Play h
 
 ## Scan
 
-In Libraries, open **Scan / collect** and click **Scan every library in use** (**Scan now** scans one folder). Scan again after adding new videos. Scanning does not move or change video files.
+In Libraries, open **Scan / collect** and click **Scan every library in use** (**Scan now** scans one folder). Scan again after adding new videos. Scanning does not move or change video files. When it is done, the [video analysis](video.md#analysis) starts by itself.
 
 **Jobs** shows the progress and past jobs.
 
@@ -29,6 +29,6 @@ In Libraries, open **Scan / collect** and click **Scan every library in use** (*
 
 Reelium looks for a code such as `DEMO-101` in the file name and the folder name and groups files with the same code into one work. The app calls this code the **number**.
 
-Files whose name has no readable code are listed in **Files** as unidentified. Fix them with **Type a number**, **Use this number** or **Identify again**.
+Files whose name has no readable code are listed in **Files** as unidentified. Fix them with **Type a number**, **Use this number** or **Identify again**. To find and sort files by resolution or length, see [Video information and versions](video.md#find-files).
 
 <Shot name="files" alt="An unidentified file in Files" />

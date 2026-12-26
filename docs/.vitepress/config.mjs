@@ -19,6 +19,7 @@ const MENU = [
     ['/guide/library', '라이브러리와 스캔', 'Libraries and scanning'],
     ['/guide/metadata', '작품 정보와 공급자', 'Metadata and providers'],
     ['/guide/browse', '작품과 배우 찾기', 'Browse works and performers'],
+    ['/guide/video', '영상 정보와 판본 비교', 'Video information and versions'],
     ['/guide/playback', '재생과 자막', 'Playback and subtitles'],
     ['/guide/translation', '번역', 'Translation'],
     ['/guide/remote', '모바일과 원격 접속', 'Mobile and remote access'],

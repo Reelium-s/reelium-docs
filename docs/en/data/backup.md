@@ -12,7 +12,7 @@ Click **Back up now** in **Settings → System**. It creates one ZIP.
 
 | In the backup | Not in the backup |
 |---|---|
-| Database, settings, images (you can leave them out), language packs | **Video and subtitle files**, account and password, **API keys**, logs |
+| Database (with the video information), settings, images (you can leave them out), language packs | **Video and subtitle files**, account and password, **API keys**, logs |
 
 - If you restore a backup made without images, the images have to be downloaded again.
 - A backup contains your metadata in readable form. Do not give it to others.
@@ -59,7 +59,8 @@ Where you begin depends on where you restore. One ZIP file is all you need. You 
 
 Importing checks the whole file and then adds it to the backup folder as a new file. It does not change or delete the file you picked, and importing alone does not change your data.
 
-- Damaged backups and backups made by a newer version are refused.
+- Damaged backups and backups made by a newer version are refused. For example, 0.30.10 cannot use a backup of 0.30.11.
+- 0.30.11 can restore backups of 0.30.10 and earlier. Restored in the browser, their data structure is upgraded as well.
 - Files larger than 64 GiB are refused before they are sent. If there is not enough free space, it is refused before anything is written.
 - If you are told that a `reelium-import-…partial` file is left in the backup folder, quit every Reelium that uses the folder and delete the file yourself.
 
@@ -82,7 +83,7 @@ One backup ZIP is also enough to move between Windows, macOS, Linux and Docker. 
 
 Quit Reelium and run this in the installation folder. For a new installation that has never been run, restore in the setup page instead.
 
-See the names with `list`, check without changing anything with `--dry-run`, and restore with `--confirm`.
+See the names with `list`, check without changing anything with `--dry-run`, and restore with `--confirm`. The backup of an earlier version keeps its data structure; Reelium asks to upgrade it at the next start.
 
 ::: code-group
 

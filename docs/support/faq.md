@@ -4,7 +4,7 @@ description: Reelium의 실행, 로그인, 스캔, 작품 정보 수집, 재생,
 
 # FAQ와 문제 해결
 
-적용 버전 0.30.10-rc.1 · Windows, macOS, Linux, Docker
+적용 버전 0.30.11-rc.1 · Windows, macOS, Linux, Docker
 
 "검은 창"은 Windows의 창 이름입니다. macOS와 Linux에서는 터미널 창, Docker에서는 `docker compose logs`를 보세요.
 
