@@ -12,6 +12,7 @@ This version is not released yet, and what it contains may change until it is. T
 
 - In the filters of Works and Files, Video, More video filters and Analysis state are folded groups like all other filters. A group in use shows the number of its conditions and ×, and one group is open at a time. [Filter groups](../guide/browse.md#filters)
 - On a phone, the details of a work show each file as a compact block with its play button in sight. The table no longer has to be scrolled sideways.
+- **Version management · Advanced** on the same screen shows each version as a block, with its play button and its menu inside the screen. The star of the "Default" mark stands beside the word.
 - The search box has the right height on a touch screen turned sideways, and small windows such as the filters open in their place from the start.
 - Files that changed after the last scan are counted for each library in **Jobs → Video analysis**, with **Scan this library**. They are not read again until the library is scanned. [Automatic analysis](../guide/video.md#analysis)
 - A file read that does not answer, as on a network storage, no longer keeps scans, backups, deletions, library changes and stopping waiting. Video analysis rests until that read returns. This has not been checked on a real NAS or SMB share yet.
