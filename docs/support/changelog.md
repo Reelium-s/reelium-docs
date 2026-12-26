@@ -6,6 +6,11 @@ description: Reelium 버전별 주요 변화
 
 정식 공개 전 버전의 주요 변화입니다.
 
+## CLI 0.7.7
+
+- Reelium 0.30.11이 만드는 백업(데이터베이스 버전 30/31)을 다룹니다. 0.29.3~0.30.10이 만든 백업(30/30)도 전과 같이 다룹니다.
+- 명령과 JSON의 규격은 0.7.6과 같습니다. 자세한 것은 [버전과 호환성](../cli/compatibility.md#by-version)을 보세요.
+
 ## 0.30.10
 
 - 다른 Reelium이나 Jellyfin, Kodi, Emby, tinyMediaManager가 쓴 NFO를 다른 작품의 것으로 잘못 보고 읽지 않던 문제를 고쳤습니다.

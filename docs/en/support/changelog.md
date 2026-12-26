@@ -6,6 +6,11 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## CLI 0.7.7
+
+- Handles the backups of Reelium 0.30.11 (database version 30/31). Backups of 0.29.3 to 0.30.10 (30/30) work as before.
+- Commands and JSON are the same as in 0.7.6. See [Versions and compatibility](../cli/compatibility.md#by-version).
+
 ## 0.30.10
 
 - NFO files written by another Reelium, Jellyfin, Kodi, Emby or tinyMediaManager are read again. Some were taken for the file of another work.

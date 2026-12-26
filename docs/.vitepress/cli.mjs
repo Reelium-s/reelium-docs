@@ -6,7 +6,7 @@
 import contract from './cli-contract.json' with { type: 'json' };
 
 const repo = 'https://github.com/Reelium-s/reelium-release/releases';
-const version = '0.7.6-rc.1';
+const version = '0.7.7-rc.1';
 const tag = `cli-v${version}`; // Reelium's own tags are v<version>
 const file = (end) => `reelium-cli-${version}-${end}.zip`;
 
@@ -14,14 +14,14 @@ if (contract.version !== version) throw new Error(`cli-contract.json is of ${con
 
 export const cli = {
   version,
-  published: true,
+  published: false,
   page: `${repo}/tag/${tag}`,
   base: `${repo}/download/${tag}/`,
   files: [
-    { os: 'Windows', arch: 'x64', name: file('windows-x64'), bytes: 9109886, sha256: 'bea82ae8df85b5b4a97f64ff785116675cc9da6ea0b3cbe5f01b505083467001' },
-    { os: 'macOS', arch: 'ARM64', name: file('macos-arm64'), bytes: 8612284, sha256: 'b0a373e81aa2c3b67598dad7609dd14f06a7bcad07bfb01483c133db0fbf1c35' },
-    { os: 'Linux', arch: 'x64', name: file('linux-x64'), bytes: 8890049, sha256: 'b8e0fc2368975c7362f71e8e70b602b6bd4f02fd61e08c19d4cd4b0ae1b96ac5' },
-    { os: 'Linux', arch: 'ARM64', name: file('linux-arm64'), bytes: 8238879, sha256: 'e39b1bdf0ed8a82424845d44c90ec5741a516c237092dec9667c4f17d350bdd5' }
+    { os: 'Windows', arch: 'x64', name: file('windows-x64'), bytes: 9111216, sha256: '77a546f6e4c7c6514d3fc5fc60bf7e7cfa75b4392d5d4d6a6bd94738c5cf9bce' },
+    { os: 'macOS', arch: 'ARM64', name: file('macos-arm64'), bytes: 8615790, sha256: '4bcd027f3ca6a46713cb0b28d1cdc083306338ee8f137be8d320703ad66b293c' },
+    { os: 'Linux', arch: 'x64', name: file('linux-x64'), bytes: 8892585, sha256: '28bffc88c4f20b8b75a57b57fdfdd63af51193c13ea2e4e71148c9259a5de535' },
+    { os: 'Linux', arch: 'ARM64', name: file('linux-arm64'), bytes: 8242409, sha256: 'b7c3b311f6833e55b5e7a0ce882c56381267a9419dfa3ad3e8ba9d1603a74a79' }
   ],
   sums: 'SHA256SUMS.txt',
   // what a backup has to be: from the program itself, and the first Reelium that makes such a one

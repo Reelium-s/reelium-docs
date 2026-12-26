@@ -1,5 +1,5 @@
 {
-  "version": "0.7.6-rc.1",
+  "version": "0.7.7-rc.1",
   "backup_formats": [
     4,
     5
@@ -8,6 +8,10 @@
     {
       "upstream": 30,
       "reelium": 30
+    },
+    {
+      "upstream": 30,
+      "reelium": 31
     }
   ],
   "commands": 45
