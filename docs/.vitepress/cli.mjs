@@ -14,7 +14,7 @@ if (contract.version !== version) throw new Error(`cli-contract.json is of ${con
 
 export const cli = {
   version,
-  published: false,
+  published: true,
   page: `${repo}/tag/${tag}`,
   base: `${repo}/download/${tag}/`,
   files: [

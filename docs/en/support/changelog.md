@@ -18,7 +18,7 @@ The main changes of recent versions before the final release. Versions up to 0.2
 
 ## CLI 0.7.7
 
-- Handles the backups of Reelium 0.30.11 (database version 30/31). Backups of 0.29.3 to 0.30.10 (30/30) work as before.
+- Handles the backups of the coming Reelium 0.30.11 (database version 30/31), which is not released yet. Backups of 0.29.3 to 0.30.10 (30/30) work as before.
 - Commands and JSON are the same as in 0.7.6. See [Versions and compatibility](../cli/compatibility.md#by-version).
 
 ## 0.30.10
