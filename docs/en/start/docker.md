@@ -91,7 +91,7 @@ docker compose stop
 
 It does not start by itself after the computer restarts. Run `docker compose up -d` again. `docker compose down` does not delete the state folder.
 
-In 0.31.0, stopping during a restore waits until the restore is done. `compose.yaml` waits 30 seconds and then ends it by force, so during a long restore give it more time in seconds, for example `docker compose stop -t 600`. [Stopping Reelium during a restore](../data/backup.md#stop-during-restore)
+In 0.31.0, stopping during a restore waits until the restore is done. Docker sends a stop request and ends the program by force when its time is up. A container made with the `compose.yaml` that comes with the image waits 30 seconds (`stop_grace_period`), whether you use `docker compose stop` or `docker stop <container>`. A container made by `docker run` without it gets the Docker default of 10 seconds (change it with `--stop-timeout` when you create it). During a long restore, give it more time in seconds, for example `docker compose stop -t 600` or `docker stop -t 600 <container>`. Even when it is ended by force, the data is left as it was before or after the restore, and a temporary folder left behind is cleaned up at the next start. [Stopping Reelium during a restore](../data/backup.md#stop-during-restore)
 
 ### Saving subtitles
 

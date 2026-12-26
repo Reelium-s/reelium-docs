@@ -14,8 +14,9 @@ This version is not released yet, and what it contains may change until it is. T
 - On a phone, the details of a work show each file as a compact block with its play button in sight. The table no longer has to be scrolled sideways.
 - The search box has the right height on a touch screen turned sideways, and small windows such as the filters open in their place from the start.
 - Files that changed after the last scan are counted for each library in **Jobs → Video analysis**, with **Scan this library**. They are not read again until the library is scanned. [Automatic analysis](../guide/video.md#analysis)
+- A file read that does not answer, as on a network storage, no longer keeps scans, backups, deletions, library changes and stopping waiting. Video analysis rests until that read returns. This has not been checked on a real NAS or SMB share yet.
 - Files in a backup ZIP that its list does not name are reported as files that are not part of the backup, and the backup is still restored. ZIPs with unsafe names or of an excessive size are refused. [About importing](../data/backup.md#import)
-- Pressing `Ctrl+C` or stopping the service during a restore stops Reelium after the restore is done. A temporary folder left by a restore that did not finish is removed at the next start. [Stopping Reelium during a restore](../data/backup.md#stop-during-restore)
+- Pressing `Ctrl+C` or stopping the service during a restore stops Reelium after the restore is done. A temporary folder left by a restore that did not finish is removed at the next start. How long Docker waits, and how to give it more time, is in the same guide. [Stopping Reelium during a restore](../data/backup.md#stop-during-restore)
 - A new installation scans `.mov` files too. [Files that are scanned](../guide/library.md#extensions)
 - The data structure and backup format are the same as in 0.30.11.
 

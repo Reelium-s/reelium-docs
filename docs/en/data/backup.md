@@ -61,7 +61,7 @@ In 0.31.0, if you press `Ctrl+C` or stop the service after a restore has started
 
 - The console and the log show a line beginning with "Stop requested. Reelium stops once the restore in progress is done.", and when the restore is done, one beginning with "The restore is done".
 - Asking again stops it at once. The data is then left as it was before or after the restore.
-- With Docker, `docker compose stop` waits 30 seconds and then ends it by force. During a long restore, give it more time in seconds, for example `docker compose stop -t 600`.
+- Docker sends a stop request and ends the program by force when its time is up. A container made with the `compose.yaml` that comes with the image waits 30 seconds (`stop_grace_period`), whether you use `docker compose stop` or `docker stop <container>`. A container made by `docker run` without it gets the Docker default of 10 seconds (change it with `--stop-timeout` when you create it). During a long restore, give it more time in seconds, for example `docker compose stop -t 600` or `docker stop -t 600 <container>`. Even when it is ended by force, the data is left as it was before or after the restore, and a temporary folder left behind is cleaned up at the next start.
 
 ### Temporary folders left by a restore {#staging}
 

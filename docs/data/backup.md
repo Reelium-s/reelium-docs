@@ -61,7 +61,7 @@ description: Reelium을 ZIP 하나로 백업하고 새 설치나 쓰던 설치�
 
 - 검은 창과 로그에 "종료 요청을 받았습니다. 진행 중인 복원을 마친 뒤 종료합니다."로 시작하는 줄이, 복원이 끝나면 "복원을 마쳤습니다"로 시작하는 줄이 나옵니다.
 - 한 번 더 요청하면 바로 끝납니다. 그때도 데이터는 복원 전이나 복원 후 중 하나로 남습니다.
-- Docker는 `docker compose stop`에서 30초까지 기다린 뒤 강제로 끝냅니다. 오래 걸리는 복원 중에는 `docker compose stop -t 600`처럼 기다릴 시간(초)을 늘리세요.
+- Docker는 종료 요청을 보낸 뒤 정한 시간이 지나면 강제로 끝냅니다. 함께 받은 `compose.yaml`로 만든 컨테이너는 30초(`stop_grace_period`)를 기다리며, `docker compose stop`과 `docker stop <컨테이너>`가 모두 그렇습니다. `compose.yaml` 없이 `docker run`으로 만든 컨테이너는 Docker 기본값인 10초입니다(만들 때 `--stop-timeout`으로 바꿀 수 있습니다). 오래 걸리는 복원 중에는 `docker compose stop -t 600` 또는 `docker stop -t 600 <컨테이너>`처럼 기다릴 시간(초)을 늘리세요. 강제로 끝나도 데이터는 복원 전이나 복원 후 중 하나로 남고, 남은 임시 폴더는 다음에 시작할 때 정리합니다.
 
 ### 복원이 남긴 임시 폴더 {#staging}
 

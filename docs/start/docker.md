@@ -91,7 +91,7 @@ docker compose stop
 
 컴퓨터를 다시 켠 뒤에는 저절로 시작하지 않습니다. `docker compose up -d`를 다시 실행합니다. `docker compose down`은 상태 폴더를 지우지 않습니다.
 
-0.31.0에서는 복원하는 동안 멈추면 복원을 마친 뒤에 끝납니다. `compose.yaml`은 30초까지 기다린 뒤 강제로 끝내므로, 오래 걸리는 복원 중에는 `docker compose stop -t 600`처럼 기다릴 시간(초)을 늘리세요. [복원하는 동안 끄면](../data/backup.md#stop-during-restore)
+0.31.0에서는 복원하는 동안 멈추면 복원을 마친 뒤에 끝납니다. Docker는 종료 요청을 보낸 뒤 정한 시간이 지나면 강제로 끝냅니다. 함께 받은 `compose.yaml`로 만든 컨테이너는 30초(`stop_grace_period`)를 기다리며, `docker compose stop`과 `docker stop <컨테이너>`가 모두 그렇습니다. `compose.yaml` 없이 `docker run`으로 만든 컨테이너는 Docker 기본값인 10초입니다(만들 때 `--stop-timeout`으로 바꿀 수 있습니다). 오래 걸리는 복원 중에는 `docker compose stop -t 600` 또는 `docker stop -t 600 <컨테이너>`처럼 기다릴 시간(초)을 늘리세요. 강제로 끝나도 데이터는 복원 전이나 복원 후 중 하나로 남고, 남은 임시 폴더는 다음에 시작할 때 정리합니다. [복원하는 동안 끄면](../data/backup.md#stop-during-restore)
 
 ### 자막 받기
 
