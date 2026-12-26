@@ -9,7 +9,7 @@ const image = (arch) => `reelium-image-${version}-${arch}.tar.gz`;
 
 export const release = {
   version,
-  published: false,
+  published: true,
   page: `${repo}/tag/v${version}`,
   all: repo,
   base: `${repo}/download/v${version}/`,

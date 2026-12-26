@@ -12,7 +12,7 @@ It starts by itself after a library is scanned. After an update to 0.30.11, the 
 
 - One file is read at a time. Scans, backups and deleting files come first, and the analysis goes on when they are done.
 - You can play videos and use everything else while it is running.
-- A file that has been analyzed is read again only when it changes.
+- A file that has been analyzed is read again only when it changes. If a file changed after the last scan, scan the library again to have it analyzed. Do this when a file keeps waiting.
 - The first time takes a while: about 3 hours for 50,000 files in a test with made-up data. It depends on your computer, storage and files.
 
 See how far it is in **Jobs → Video analysis**.
