@@ -80,7 +80,7 @@ From 0.30.6 on, just sign in. Up to 16 can be signed in at once; when they are f
 ## Libraries and collecting
 
 ### My videos do not appear after a scan.
-Check the folder path and the last scan result in Libraries. Files whose name has no readable code are in Files as "Unidentified". Set the code with "Type a number".
+Check the folder path and the last scan result in Libraries. Files whose name has no readable code are in Files as "Unidentified". Set the code with "Type a number". `.mov` files are not scanned by default; in 0.31.0 a new installation scans them. [Files that are scanned](../guide/library.md#extensions)
 
 ### Videos are not connected after moving to another computer.
 Set the new place with "Change path" of the library and scan. With Docker, use the path inside the container, which starts with `/media`. If only some are missing, [their names may be the reason](../data/move.md#unmatched).
@@ -125,8 +125,17 @@ Pick it with "Import a backup ZIP" under "Restore a backup" in the setup, or in 
 ### Importing says there is not enough space or the file is too large.
 Free up space on the disks with the backup folder and the temporary folder. Up to 64 GiB can be imported at once; for a larger one, move the whole backup folder and choose it with "Change folder".
 
+### Importing or restoring warns of "files that are not part of the backup".
+In 0.31.0 this tells you that the ZIP has files its list does not name, for example ones added by a zip program. They are neither read nor unpacked. With only this warning, the backup can be imported and restored. [About importing](../data/backup.md#import)
+
 ### A restore does not work.
 An earlier program cannot restore a backup made by a newer version. You can check first with `--dry-run`. An interrupted restore is not applied and is not started again by itself.
+
+### I pressed Ctrl+C during a restore and Reelium did not stop at once.
+In 0.31.0 it finishes the restore in progress and then stops. Pressing it again stops it at once; the data is then left as it was before or after the restore. [Stopping Reelium during a restore](../data/backup.md#stop-during-restore)
+
+### There is a `….reelium-staging-…` folder beside the data folder.
+It is the temporary folder of a restore that did not finish. In 0.31.0, a folder that a restore marked is removed at the next start, and a folder without the mark is kept and reported. [Temporary folders left by a restore](../data/backup.md#staging)
 
 ## Contact
 

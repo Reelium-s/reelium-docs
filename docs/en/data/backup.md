@@ -55,13 +55,37 @@ Where you begin depends on where you restore. One ZIP file is all you need. You 
 4. Tick **I understand that changes made after this backup will be replaced.** and confirm.
 5. Your current data is backed up automatically first, then the backup is restored. Sign in when Reelium has restarted.
 
-### About importing
+### Stopping Reelium during a restore {#stop-during-restore}
+
+In 0.31.0, if you press `Ctrl+C` or stop the service after a restore has started, Reelium finishes the restore and then stops. The same holds for a restore started in the setup.
+
+- The console and the log show a line beginning with "Stop requested. Reelium stops once the restore in progress is done.", and when the restore is done, one beginning with "The restore is done".
+- Asking again stops it at once. The data is then left as it was before or after the restore.
+- With Docker, `docker compose stop` waits 30 seconds and then ends it by force. During a long restore, give it more time in seconds, for example `docker compose stop -t 600`.
+
+### Temporary folders left by a restore {#staging}
+
+A restore builds the new data in a temporary folder `<name of the data folder>.reelium-staging-…` beside the data folder. If a restore cannot finish, the folder may be left behind.
+
+- In 0.31.0, a temporary folder that a restore marked is removed at the next start. It is removed only when every safety condition is met, such as that it is not in use and is not a link or on another drive.
+- A folder without the mark (for example one left by an earlier version) is never removed, even when it is empty. The console reports it in a line beginning with `restore: kept the temporary folder`. If you do not need it, quit Reelium and delete it yourself. Check the name so that you do not delete the data folder you use.
+- To turn the automatic removal off, write the following in `configs/config.yaml` in the data folder. The settings are part of a backup, so after a restore the value of that backup applies.
+
+```yaml
+reelium:
+  restore:
+    cleanup_staging: false
+```
+
+### About importing {#import}
 
 Importing checks the whole file and then adds it to the backup folder as a new file. It does not change or delete the file you picked, and importing alone does not change your data.
 
 - Damaged backups and backups made by a newer version are refused. For example, 0.30.10 cannot use a backup of 0.30.11.
 - 0.30.11 can restore backups of 0.30.10 and earlier. Restored in the browser, their data structure is upgraded as well.
 - Files larger than 64 GiB are refused before they are sent. If there is not enough free space, it is refused before anything is written.
+- In 0.31.0, files in the ZIP that the list of the backup does not name (for example a `__MACOSX` folder added by a zip program) are neither read nor unpacked, and you are warned of **files that are not part of the backup**. With only this warning, the backup can be imported and restored.
+- In 0.31.0, a ZIP is refused if it has an entry with an unsafe name (such as `..` or an absolute path), two names that differ only in case, more than 4,000,000 entries, or more than 1 TiB in the sizes it lists. The check before a restore is the same.
 - If you are told that a `reelium-import-…partial` file is left in the backup folder, quit every Reelium that uses the folder and delete the file yourself.
 
 ## After the restore

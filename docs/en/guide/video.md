@@ -13,6 +13,7 @@ It starts by itself after a library is scanned. After an update to 0.30.11, the 
 - One file is read at a time. Scans, backups and deleting files come first, and the analysis goes on when they are done.
 - You can play videos and use everything else while it is running.
 - A file that has been analyzed is read again only when it changes. If a file changed after the last scan, scan the library again to have it analyzed. Do this when a file keeps waiting.
+- In 0.31.0, such files are counted for each library in **Jobs → Video analysis** as "Files that changed and need a scan: N". Use **Scan this library** beside it to open that library and scan it. The files are not read again until then.
 - The first time takes a while: about 3 hours for 50,000 files in a test with made-up data. It depends on your computer, storage and files.
 
 See how far it is in **Jobs → Video analysis**.
@@ -29,13 +30,17 @@ A value that could not be read is shown as "Not known" and is never guessed. Som
 
 The details of a work show the resolution, length, codec and frame rate of each file. Open the details of a file for the rest.
 
+In 0.31.0, a narrow screen such as a phone shows each file as a compact block instead of a table: under the name, the video facts and the version, then one line with the size, library, subtitles and state. The play button is in sight without scrolling sideways.
+
+<Shot name="m-detail-files" phone alt="The files in the details of a work on a phone" caption="The phone screen of 0.31.0." />
+
 If a work has two or more sets of files (versions), **Compare versions** shows their resolution, length, codec, frame rate and size side by side, and you can play any of them from there. A video split into parts (`cd1`, `cd2`) counts as one version with the lengths and sizes added up.
 
 Reelium does not decide which version is better. It does not change the default version or suggest files to delete.
 
 ## Find works by their video {#find-works}
 
-Use **Video** in the filters of Works.
+Use **Video** in the filters of Works. In 0.31.0, **Video** (resolution and video length) and **More video filters** are folded groups like all other filters; click the head of one to open it. [Filter groups](browse.md#filters)
 
 - Narrow the list by resolution and video length, and by frame rate, video codec and version size under **More video filters**. They work together with other filters such as genre or performer.
 - With several conditions, a work is listed only if **one version meets all of them**.
@@ -45,7 +50,7 @@ Use **Video** in the filters of Works.
 
 ## Find and sort files {#find-files}
 
-**Files** can be filtered by the same facts and by the state of the analysis, and sorted by video length, resolution or frame rate. Sorting by resolution is by picture size and is not a ranking of quality. Files with an unknown value always come last.
+**Files** can be filtered by the same facts and by the state of the analysis, and sorted by video length, resolution or frame rate. In 0.31.0, **Analysis state** is a folded group too. Sorting by resolution is by picture size and is not a ranking of quality. Files with an unknown value always come last.
 
 ## Good to know
 

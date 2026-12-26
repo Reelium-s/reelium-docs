@@ -91,6 +91,8 @@ docker compose stop
 
 컴퓨터를 다시 켠 뒤에는 저절로 시작하지 않습니다. `docker compose up -d`를 다시 실행합니다. `docker compose down`은 상태 폴더를 지우지 않습니다.
 
+0.31.0에서는 복원하는 동안 멈추면 복원을 마친 뒤에 끝납니다. `compose.yaml`은 30초까지 기다린 뒤 강제로 끝내므로, 오래 걸리는 복원 중에는 `docker compose stop -t 600`처럼 기다릴 시간(초)을 늘리세요. [복원하는 동안 끄면](../data/backup.md#stop-during-restore)
+
 ### 자막 받기
 
 영상 폴더가 읽기 전용이라 자막 파일을 저장할 수 없습니다. 저장하려면 `compose.yaml`의 `/media`에서 `read_only: true`를 `false`로 직접 바꿉니다. 있는 파일은 그래도 덮어쓰지 않습니다.

@@ -16,6 +16,17 @@ Click a cover to open its details beside the list, or **Open full detail** to se
 
 The state of a work, such as playable, offline or missing, is shown as a small icon. Point at it, or tap it on a phone, to read what it means.
 
+### Filter groups {#filters}
+
+The filters are sorted into groups. In 0.31.0 all groups are on the same level and folded at first.
+
+- Click the head of a group to open it. One group is open at a time.
+- A group in use shows the number of its conditions (More video filters shows the chosen value) and ×. Click × to clear the conditions of that group only.
+- Folding a group or closing the filters keeps the conditions.
+- The filters of Files work the same way.
+
+<Shot name="filters" alt="The filters of Works. All groups are folded; the head of the Video group, which is in use, shows the number of its conditions and ×" caption="The filters of 0.31.0." />
+
 ## Performers, genres and tags
 
 - **Performers:** search by name or alias. If one performer appears twice, you can merge the two, and undo the merge.

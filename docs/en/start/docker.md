@@ -91,6 +91,8 @@ docker compose stop
 
 It does not start by itself after the computer restarts. Run `docker compose up -d` again. `docker compose down` does not delete the state folder.
 
+In 0.31.0, stopping during a restore waits until the restore is done. `compose.yaml` waits 30 seconds and then ends it by force, so during a long restore give it more time in seconds, for example `docker compose stop -t 600`. [Stopping Reelium during a restore](../data/backup.md#stop-during-restore)
+
 ### Saving subtitles
 
 The video folder is read-only, so subtitle files cannot be saved. To allow it, change `read_only: true` to `false` for `/media` in `compose.yaml` yourself. Existing files are still never overwritten.

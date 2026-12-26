@@ -25,6 +25,14 @@ In Libraries, open **Scan / collect** and click **Scan every library in use** (*
 
 <Shot name="jobs" alt="The scan history in Jobs" />
 
+### Files that are scanned {#extensions}
+
+By default, `.mp4`, `.mkv`, `.avi`, `.wmv` and `.flv` files are scanned. In 0.31.0, a new installation scans `.mov` too.
+
+- An installation whose settings list the extensions keeps its list after an update. The list is `extensions` under `file_matching` in `configs/config.yaml` in the data folder.
+- To scan `.mov` on such an installation, quit Reelium, add a line `- .mov` to that list with the same indentation as the others, start it again and scan.
+- An old installation without a list follows the default of 0.31.0 and scans `.mov` too.
+
 ## How a work is recognized
 
 Reelium looks for a code such as `DEMO-101` in the file name and the folder name and groups files with the same code into one work. The app calls this code the **number**.
