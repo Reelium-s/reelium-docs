@@ -24,7 +24,7 @@ Whether the CLI can handle your backup depends on the **backup format** and the 
 
 - With language packs it is format 5, without them format 4. Both work.
 - Backups made without images can be opened too, but their images cannot be edited.
-- Reelium 0.29.3 to 0.30.10 make database version 30/30, and 0.30.11 (not released yet) and later make 30/31. This CLI handles both and does not change the version of a backup.
+- Reelium 0.29.3 to 0.30.10 make database version 30/30, and 0.30.11 and later make 30/31. This CLI handles both and does not change the version of a backup.
 - For a backup with another database version, only `backup inspect` works. It cannot be verified, edited or packed.
 
 ## Check your backup
