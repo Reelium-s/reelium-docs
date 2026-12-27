@@ -6,9 +6,7 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
-## 0.31.0 (upcoming) {#v0-31-0}
-
-This version is not released yet, and what it contains may change until it is. The version you can download is on [Download](../download.md).
+## 0.31.0 {#v0-31-0}
 
 - In the filters of Works and Files, Video, More video filters and Analysis state are folded groups like all other filters. A group in use shows the number of its conditions and ×, and one group is open at a time. [Filter groups](../guide/browse.md#filters)
 - On a phone, the details of a work show each file as a compact block with its play button in sight. The table no longer has to be scrolled sideways.
