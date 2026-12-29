@@ -6,6 +6,12 @@ description: Main changes in recent versions of Reelium.
 
 The main changes of recent versions before the final release. Versions up to 0.29.x are listed on the [Korean page](../../support/changelog.md).
 
+## 0.32.0 {#v0-32-0}
+
+- The program underneath, Javinizer Go, is now v1.8.7. It brings the metadata fixes of the built-in sources (r18.dev, AV Entertainment, FC2, MGStage, Jav321, JavBus, JavLibrary, Tokyo-Hot, Caribbeancom, DLgetchu) and XCITY search working again. No new feature is switched on. Only some of the sources were checked on the real sites.
+- The server health (`/health`) and the version API name the program underneath as v1.8.7. They said v1.8.1 until now.
+- The data structure and backup format are the same as in 0.31.0.
+
 ## 0.31.0 {#v0-31-0}
 
 - In the filters of Works and Files, Video, More video filters and Analysis state are folded groups like all other filters. A group in use shows the number of its conditions and ×, and one group is open at a time. [Filter groups](../guide/browse.md#filters)
